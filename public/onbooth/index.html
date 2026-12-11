@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONBOOTH — Far apart, same strip.</title>
+<meta name="description" content="A virtual photobooth for friends in different places. Up to eight people on live video, one countdown, one shared photo strip. No app, no sign-up.">
+<meta property="og:title" content="ONBOOTH — Far apart, same strip.">
+<meta property="og:description" content="Hop in a booth with your people, smile on the count of three. Up to 8 friends, one shared strip, no app.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="__SITE__/onbooth/">
+<meta property="og:image" content="__SITE__/onbooth/img/strips.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#221B15">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23C93A2B'/%3E%3Crect x='20' y='8' width='24' height='48' fill='%23F7F1E3'/%3E%3Crect x='24' y='12' width='16' height='11' fill='%23E8A93A'/%3E%3Crect x='24' y='26' width='16' height='11' fill='%233E8F86'/%3E%3Crect x='24' y='40' width='16' height='11' fill='%23221B15'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<script>(function(){var s=null;try{s=localStorage.getItem("lang")}catch(e){}document.documentElement.lang=s||(/^vi/i.test(navigator.language||"")?"vi":"en")})()</script>
+<style>
+  :root {
+    --red: #C93A2B; --red-deep: #A42D20; --ink: #221B15; --ink-soft: #4B4036;
+    --cream: #F7F1E3; --paper: #EDE4CF; --mustard: #E8A93A; --teal: #3E8F86; --mint: #9FD3C1;
+    --serif: "Fraunces", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --pop: 5px 5px 0 var(--ink);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); font-family: var(--mono); font-size: 15px; line-height: 1.6;
+    background: repeating-linear-gradient(90deg, var(--red) 0 38px, var(--red-deep) 38px 52px) fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang="vi"] [data-l="en"], html[lang="en"] [data-l="vi"] { display: none !important; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 900; line-height: 1.02; margin: 0; letter-spacing: -.01em; }
+  .wrap { width: min(1120px, 100% - 120px); margin: 0 auto; }
+  @media (max-width: 760px) { .wrap { width: calc(100% - 40px); } }
+  .eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--red); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* film rails down the sides */
+  .rail { position: fixed; top: 0; bottom: 0; width: 34px; z-index: 5; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, var(--cream) 0 7px, transparent 7.5px) 0 0 / 34px 38px, var(--ink); }
+  .rail.l { left: 0; } .rail.r { right: 0; }
+  @media (max-width: 760px) { .rail { display: none; } }
+
+  /* marquee */
+  .marquee { background: var(--ink); color: var(--mustard); overflow: hidden; white-space: nowrap; position: relative; z-index: 6;
+    font-weight: 600; font-size: 13px; letter-spacing: .3em; padding: 11px 0; }
+  .marquee div { display: inline-block; animation: slide 38s linear infinite; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0 0; }
+  .logo { background: var(--cream); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 6px 14px 4px;
+    font-family: var(--serif); font-weight: 900; font-size: 20px; text-decoration: none; }
+  .lang { display: flex; border: 2px solid var(--ink); background: var(--cream); box-shadow: 3px 3px 0 var(--ink); }
+  .lang button { font: 700 13px var(--mono); border: 0; background: none; padding: 7px 13px; cursor: pointer; color: var(--ink); letter-spacing: .08em; }
+  html[lang="vi"] .lang [data-set="vi"], html[lang="en"] .lang [data-set="en"] { background: var(--ink); color: var(--cream); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: center; padding: 48px 0 84px; }
+  .ticket { position: relative; background: var(--cream); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+    padding: 40px 42px 30px; transform: rotate(-1.6deg); text-align: center; }
+  .ticket::before, .ticket::after { content: ""; position: absolute; top: 52%; width: 26px; height: 26px; border-radius: 50%; background: var(--red); border: 2px solid var(--ink); }
+  .ticket::before { left: -15px; } .ticket::after { right: -15px; }
+  .ticket { container-type: inline-size; }
+  .ticket h1 { font-size: clamp(40px, 15.5cqi, 104px); margin: 12px 0 2px; }
+  .ticket .sub { font-weight: 700; letter-spacing: .42em; color: var(--red); font-size: clamp(16px, 2vw, 21px); }
+  .ticket .pitch { font-size: 16px; color: var(--ink-soft); margin: 18px auto 0; max-width: 34ch; }
+  .dash { border: 0; border-top: 2px dashed #B9AE97; margin: 26px 0 20px; }
+  .cta { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; padding: 17px 20px; text-decoration: none;
+    background: var(--red); color: var(--cream); border: 2px solid var(--ink); box-shadow: var(--pop);
+    font-weight: 700; font-size: 17px; letter-spacing: .2em; text-transform: uppercase; transition: transform .12s, box-shadow .12s; }
+  .cta:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+  .cta:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+  .fine { margin-top: 20px; font-size: 11.5px; letter-spacing: .3em; color: #8C806B; text-transform: uppercase; }
+
+  /* a real strip next to the ticket */
+  .booth { justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .booth .frame { width: 250px; transform: rotate(3deg); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+  .booth p { color: var(--cream); font-size: 13px; text-align: center; max-width: 28ch; margin: 4px 0 0; }
+  .booth p b { color: var(--mustard); }
+  .modes-note { font-size: 13px; color: var(--ink-soft); margin: 14px 0 0; }
+
+  /* stub of numbers */
+  .stub { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--ink); color: var(--cream); border: 2px solid var(--ink); }
+  .stub div { padding: 22px 16px; text-align: center; border-left: 2px dashed #5A4D40; }
+  .stub div:first-child { border-left: 0; }
+  .stub b { display: block; font-family: var(--serif); font-size: clamp(30px, 4vw, 44px); color: var(--mustard); line-height: 1.05; }
+  .stub span { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+  .asof { color: var(--cream); font-size: 11.5px; text-align: right; margin-top: 8px; opacity: .85; }
+
+  /* cream sections with film edges */
+  .film { background: var(--cream); margin: 92px 0; position: relative; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .film::before, .film::after { content: ""; position: absolute; left: 0; right: 0; height: 30px;
+    background: radial-gradient(circle, var(--cream) 0 6px, transparent 6.5px) 0 50% / 32px 30px repeat-x, var(--ink); }
+  .film::before { top: 0; } .film::after { bottom: 0; }
+  .film > .wrap { padding: 86px 0 90px; }
+  .head { max-width: 640px; margin-bottom: 34px; }
+  .head h2 { font-size: clamp(36px, 5.4vw, 60px); margin-top: 10px; }
+  .head p { color: var(--ink-soft); margin: 14px 0 0; font-size: 15.5px; }
+  .on-red .head h2, .on-red .head p { color: var(--cream); }
+  .on-red .eyebrow { color: var(--mustard); }
+  .frame { border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); background: var(--ink); }
+  .pics { display: grid; gap: 26px; }
+  .caption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(5, minmax(190px, 1fr)); gap: 18px; overflow-x: auto; padding: 6px 4px 18px; scroll-snap-type: x mandatory; }
+  .step { scroll-snap-align: start; }
+  .step img { border: 2px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--ink); background: var(--ink); }
+  .label { position: relative; margin: 18px 6px 0; background: var(--cream); border: 2px solid var(--ink); text-align: center; padding: 8px 6px;
+    font-weight: 700; font-size: 13.5px; letter-spacing: .12em; text-transform: uppercase; }
+  .label::before, .label::after { content: ""; position: absolute; top: 50%; margin-top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--red); }
+  .label::before { left: -8px; } .label::after { right: -8px; }
+  .step p { color: var(--cream); font-size: 13px; margin: 10px 4px 0; }
+
+  /* three ways */
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .way { background: var(--paper); border: 2px solid var(--ink); box-shadow: var(--pop); padding: 26px 24px; position: relative; }
+  .way:nth-child(2) { transform: rotate(.8deg); } .way:nth-child(3) { background: var(--ink); color: var(--cream); transform: rotate(-.8deg); }
+  .way .st { color: var(--red); font-size: 20px; letter-spacing: .3em; }
+  .way:nth-child(3) .st { color: var(--mustard); }
+  .way h3 { font-size: 34px; margin: 6px 0 10px; }
+  .way p { margin: 0; font-size: 14px; }
+
+  /* features */
+  .feat { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .item { background: var(--paper); border: 2px solid var(--ink); padding: 18px 18px 16px; }
+  .item b { display: block; font-family: var(--serif); font-size: 21px; font-weight: 800; margin-bottom: 4px; }
+  .item p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+  .story { transform: rotate(2deg); }
+  .story .frame { border-radius: 4px; }
+
+  /* sync */
+  .sync { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--cream); border: 2px solid var(--ink); box-shadow: var(--pop); padding: 22px 22px 20px; }
+  .card .no { font-weight: 700; color: var(--red); letter-spacing: .2em; font-size: 12px; }
+  .card h3 { font-size: 24px; margin: 6px 0 10px; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tags span { background: var(--ink); color: var(--cream); font-size: 12px; padding: 4px 10px; letter-spacing: .06em; }
+
+  /* closing */
+  .end { text-align: center; padding: 10px 0 100px; }
+  .end .ticket { display: inline-block; max-width: 560px; width: 100%; transform: rotate(1.2deg); }
+  .end h2 { font-size: clamp(40px, 6vw, 64px); margin: 8px 0 6px; }
+  .end .quote { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 19px; color: var(--red); margin: 8px 0 0; }
+  .links { display: flex; justify-content: center; gap: 22px; margin-top: 18px; font-weight: 600; font-size: 14px; }
+  footer { background: var(--ink); color: var(--cream); padding: 30px 0 34px; font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 26px; justify-content: space-between; align-items: center; }
+  footer a { color: var(--mustard); }
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 46px; padding-top: 34px; }
+    .feat { grid-template-columns: 1fr; }
+    .story { max-width: 300px; margin: 0 auto; }
+    .ways, .sync { grid-template-columns: 1fr; }
+    .way:nth-child(n) { transform: none; }
+  }
+  @media (max-width: 600px) {
+    .wrap { width: calc(100% - 28px); }
+    .ticket { padding: 32px 20px 24px; }
+    .stub { grid-template-columns: 1fr 1fr; }
+    .stub div:nth-child(3) { border-left: 0; }
+    .stub div:nth-child(n+3) { border-top: 2px dashed #5A4D40; }
+    .list { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(5, 72%); }
+    .cta { font-size: 15px; letter-spacing: .14em; }
+  }
+</style>
+</head>
+<body>
+<div class="rail l" aria-hidden="true"></div><div class="rail r" aria-hidden="true"></div>
+
+<div class="marquee" aria-hidden="true"><div>
+  ✶ SHOOT A ROLL ✶ KEEP YOUR FAVES ✶ PHOTOBOOTH ✶ PICK A LAYOUT ✶ XA MẶT NHƯNG CÁCH LÒNG ✶ ADMIT UP TO EIGHT ✶ SHOOT A ROLL ✶ KEEP YOUR FAVES ✶ PHOTOBOOTH ✶ PICK A LAYOUT ✶ XA MẶT NHƯNG CÁCH LÒNG ✶ ADMIT UP TO EIGHT&nbsp;
+</div></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">ONBOOTH</a>
+    <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+      <button type="button" data-set="en" lang="en">EN</button>
+      <button type="button" data-set="vi" lang="vi">VI</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="ticket">
+      <div class="eyebrow"><span data-l="en">Admit up to eight</span><span data-l="vi">Vé vào cửa · tối đa tám</span></div>
+      <h1>ONBOOTH</h1>
+      <div class="sub">PHOTOBOOTH</div>
+      <p class="pitch">
+        <span data-l="en">Far apart, same strip. Hop in a booth with your people, smile on the count of three.</span>
+        <span data-l="vi">Mỗi đứa một nơi, chung một tấm. Rủ hội bạn vào booth, cười lên khi đếm tới ba.</span>
+      </p>
+      <hr class="dash">
+      <a class="cta" data-booth href="https://www.onboothvn.com">
+        <span data-l="en">Try ONBOOTH now</span><span data-l="vi">Thử ONBOOTH ngay</span> <span aria-hidden="true">⟶</span>
+      </a>
+      <p class="modes-note"><span data-l="en">Alone, with one friend, or up to 8. Free, right in your browser.</span><span data-l="vi">Một mình, hai đứa, hay cả hội tới 8 người. Miễn phí, chạy ngay trên trình duyệt.</span></p>
+      <div class="fine"><span data-l="en">No app · No account · Just smiles</span><span data-l="vi">Không app · Không tài khoản · Chỉ cần cười</span></div>
+    </div>
+
+    <div class="booth">
+      <div class="frame"><img src="img/duo-strip.jpg" width="360" height="817" alt="A real Duo strip on mint gingham: two friends in two different places, side by side in every shot"></div>
+      <p><span data-l="en">A real <b>Duo</b> strip: two people, two places, one frame.</span><span data-l="vi">Một tấm <b>Duo</b> thật: hai người, hai nơi, chung một khung.</span></p>
+    </div>
+  </section>
+
+  <div class="stub">
+    <div><b>10,367</b><span data-l="en">people</span><span data-l="vi">người dùng</span></div>
+    <div><b>8</b><span data-l="en">per booth</span><span data-l="vi">người / booth</span></div>
+    <div><b>3</b><span data-l="en">booth modes</span><span data-l="vi">chế độ</span></div>
+    <div><b>0</b><span data-l="en">sign-ups</span><span data-l="vi">đăng ký</span></div>
+  </div>
+  <div class="asof"><span data-l="en">users as of Oct 24, 2026</span><span data-l="vi">số người dùng tính tới 24/10/2026</span></div>
+</div>
+
+<section class="film">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow"><span data-l="en">Straight out of the booth</span><span data-l="vi">Vừa in xong</span></div>
+      <h2><span data-l="en">Real strips, real friends.</span><span data-l="vi">Tấm thật, bạn thật.</span></h2>
+      <p><span data-l="en">Shared with permission. The mint gingham one is a Duo: two phones in two different places, one frame. The early ones still carry ONBOOTH's first name, Photochism.</span>
+         <span data-l="vi">Đăng với sự đồng ý của các bạn. Tấm caro xanh bạc hà là Duo: hai điện thoại ở hai nơi, chung một khung. Mấy tấm đầu còn mang tên cũ, Photochism.</span></p>
+    </div>
+    <div class="pics">
+      <div class="frame"><img src="img/strips.jpg" width="1600" height="852" alt="Four real photo strips: teddy and cream solo strips, a two-person strip on blue stripes, and a duo strip on mint gingham with each person in a different place"></div>
+      <div class="frame"><img src="img/grids.jpg" width="1500" height="747" loading="lazy" alt="Three real grids: a 3×3 in colour, a 2×3 with two friends, and a 3×3 in black and white"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap on-red">
+  <div class="head">
+    <div class="eyebrow"><span data-l="en">A session</span><span data-l="vi">Một lần chụp</span></div>
+    <h2><span data-l="en">Shoot a roll, keep your faves.</span><span data-l="vi">Chụp cả cuộn, giữ tấm đẹp.</span></h2>
+    <p><span data-l="en">The booth takes more shots than the layout needs. In a group, everyone gets the same shots but picks their own strip, theme and filter.</span>
+       <span data-l="vi">Booth chụp dư hơn số ô cần. Đi theo nhóm thì cả hội có chung ảnh, nhưng ai cũng tự chọn tấm, theme và filter riêng.</span></p>
+  </div>
+  <div class="steps">
+    <div class="step"><img src="img/step1.jpg" width="340" height="713" loading="lazy" alt="Pick your layout: classic strips and grids">
+      <div class="label">01 · <span data-l="en">Pick a layout</span><span data-l="vi">Chọn khung</span></div></div>
+    <div class="step"><img src="img/step2.jpg" width="340" height="713" loading="lazy" alt="A countdown card reading 7, hands up">
+      <div class="label">02 · <span data-l="en">Count down</span><span data-l="vi">Đếm ngược</span></div></div>
+    <div class="step"><img src="img/step3.jpg" width="340" height="713" loading="lazy" alt="Shot 3 of 7 with the roll filling below">
+      <div class="label">03 · <span data-l="en">Shoot a roll</span><span data-l="vi">Chụp cả cuộn</span></div></div>
+    <div class="step"><img src="img/step4.jpg" width="340" height="713" loading="lazy" alt="The roll is developed: pick four favourites out of seven">
+      <div class="label">04 · <span data-l="en">Keep your faves</span><span data-l="vi">Giữ tấm đẹp</span></div></div>
+    <div class="step"><img src="img/step5.jpg" width="340" height="713" loading="lazy" alt="Pick a theme pack and a filter for the finished strip">
+      <div class="label">05 · <span data-l="en">Theme it</span><span data-l="vi">Lên theme</span></div></div>
+  </div>
+</section>
+
+<section class="wrap" style="margin-top: 80px">
+  <div class="ways">
+    <div class="way"><div class="st">✶</div><h3>Solo</h3>
+      <p><span data-l="en">Just you, right now. No room, no waiting: straight into the booth.</span><span data-l="vi">Một mình, chụp liền. Không cần phòng, không phải chờ ai.</span></p></div>
+    <div class="way"><div class="st">✶✶</div><h3>Duo</h3>
+      <p><span data-l="en">Two of you squeezed into one shared frame, side by side, like sharing a booth stool. Send your friend the booth code.</span><span data-l="vi">Hai đứa chen chung một khung, ngồi sát nhau như trong booth thật. Gửi mã booth cho bạn là xong.</span></p></div>
+    <div class="way"><div class="st">✶✶✶</div><h3>Group</h3>
+      <p><span data-l="en">Up to 8 friends on a live video grid, one big shared shot on the count of three.</span><span data-l="vi">Tới 8 đứa trên lưới video trực tiếp, một tấm chung khi đếm tới ba.</span></p></div>
+  </div>
+</section>
+
+<section class="film">
+  <div class="wrap feat">
+    <div>
+      <div class="head">
+        <div class="eyebrow"><span data-l="en">Strips that feel printed</span><span data-l="vi">Như vừa in ra</span></div>
+        <h2><span data-l="en">More than a photo.</span><span data-l="vi">Không chỉ là tấm ảnh.</span></h2>
+      </div>
+      <div class="list">
+        <div class="item"><b><span data-l="en">Layouts</span><span data-l="vi">Khung</span></b><p><span data-l="en">Classic 2×6 strips, 4×6 grids up to 3×3, a big print, a collage, a polaroid stack.</span><span data-l="vi">Dải 2×6 cổ điển, lưới 4×6 tới 3×3, ảnh lớn, collage, chồng polaroid.</span></p></div>
+        <div class="item"><b>Themes</b><p><span data-l="en">Paper colours, patterns like teddy, hearts, cherry and gingham, and designed frames.</span><span data-l="vi">Màu giấy, hoạ tiết gấu, tim, cherry, caro, và khung thiết kế sẵn.</span></p></div>
+        <div class="item"><b>Filters</b><p><span data-l="en">Vintage warm, classic film, black & white, on top of a face-aware beauty mode.</span><span data-l="vi">Vintage ấm, film cổ điển, đen trắng, cộng chế độ làm đẹp nhận diện khuôn mặt.</span></p></div>
+        <div class="item"><b>Stickers</b><p><span data-l="en">Place, resize and rotate them on the finished strip.</span><span data-l="vi">Dán, kéo to nhỏ, xoay tuỳ thích trên tấm đã in.</span></p></div>
+        <div class="item"><b>Timelapse</b><p><span data-l="en">The whole posing session replayed inside the strip, each slot its own countdown.</span><span data-l="vi">Cả buổi tạo dáng phát lại ngay trong tấm, mỗi ô một lần đếm.</span></p></div>
+        <div class="item"><b><span data-l="en">Share to Story</span><span data-l="vi">Đăng Story</span></b><p><span data-l="en">One tap to an Instagram or Facebook Story. Downloads stay on your device.</span><span data-l="vi">Một chạm lên Story Instagram, Facebook. Ảnh chỉ nằm trên máy bạn.</span></p></div>
+      </div>
+    </div>
+    <div class="story"><div class="frame"><img src="img/story.jpg" width="540" height="960" loading="lazy" alt="A Story image: the strip tilted on a blurred backdrop of itself"></div>
+      <div class="caption"><span data-l="en">A ready-made Story, one tap away.</span><span data-l="vi">Story làm sẵn, một chạm là đăng.</span></div></div>
+  </div>
+</section>
+
+<section class="wrap on-red">
+  <div class="head">
+    <div class="eyebrow"><span data-l="en">Under the curtain</span><span data-l="vi">Sau tấm rèm</span></div>
+    <h2><span data-l="en">Eight phones, one click.</span><span data-l="vi">Tám điện thoại, một tiếng tách.</span></h2>
+    <p><span data-l="en">Getting phones and laptops on home Wi-Fi and 4G to take one photo together is the whole product. Built solo in four weeks.</span>
+       <span data-l="vi">Làm cho cả chục máy trên Wi-Fi nhà và 4G cùng chụp một tấm chính là cả sản phẩm. Một mình làm trong bốn tuần.</span></p>
+  </div>
+  <div class="sync">
+    <div class="card"><div class="no">01</div><h3><span data-l="en">One countdown</span><span data-l="vi">Một lần đếm</span></h3>
+      <p><span data-l="en">The host sends a countdown length, not a clock time, so a phone whose clock runs fast can't skip the shot.</span><span data-l="vi">Chủ booth gửi độ dài lần đếm chứ không gửi giờ, nên máy nào đồng hồ chạy lệch cũng không bị lỡ tấm.</span></p></div>
+    <div class="card"><div class="no">02</div><h3><span data-l="en">Sharp, not streamed</span><span data-l="vi">Nét, không lấy từ video</span></h3>
+      <p><span data-l="en">Each phone takes its own full photo and sends it to the others. Every browser builds the identical strip; no server ever sees an image.</span><span data-l="vi">Mỗi máy tự chụp ảnh gốc rồi gửi cho cả hội. Trình duyệt nào cũng ghép ra đúng một tấm như nhau, không server nào thấy ảnh.</span></p></div>
+    <div class="card"><div class="no">03</div><h3><span data-l="en">Up on free tiers</span><span data-l="vi">Chạy bằng gói miễn phí</span></h3>
+      <p><span data-l="en">Rooms rotate across several video accounts, with the account written into the booth code, so a full one never stops the booth.</span><span data-l="vi">Phòng được chia đều qua nhiều tài khoản video, tài khoản nằm sẵn trong mã booth, nên một cái hết hạn mức thì booth vẫn chạy.</span></p></div>
+  </div>
+  <div class="tags"><span>Next.js 16</span><span>React 19</span><span>LiveKit · WebRTC</span><span>MediaPipe</span><span>Upstash Redis</span><span>Vercel</span></div>
+</section>
+
+<section class="wrap end" style="margin-top: 92px">
+  <div class="ticket">
+    <div class="eyebrow"><span data-l="en">Your booth is ready</span><span data-l="vi">Booth sẵn sàng rồi</span></div>
+    <h2><span data-l="en">Hop in.</span><span data-l="vi">Vào thôi.</span></h2>
+    <p class="quote">“Xa mặt nhưng cách lòng, làm tấm với nhau đê!”</p>
+    <a class="cta" data-booth href="https://www.onboothvn.com"><span data-l="en">Try ONBOOTH now</span><span data-l="vi">Thử ONBOOTH ngay</span> <span aria-hidden="true">⟶</span></a>
+    <div class="links">
+      <a href="https://www.instagram.com/onbooth._" rel="noopener">Instagram @onbooth._</a>
+      <a href="https://www.onboothvn.com" data-booth rel="noopener">onboothvn.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 ONBOOTH · <a href="/"><span data-l="en">A project by Bảo Trương →</span><span data-l="vi">Một dự án của Bảo Trương →</span></a></div>
+    <nav>
+      <a href="https://github.com/baotrq/onbooth-showcase" rel="noopener"><span data-l="en">How it's built</span><span data-l="vi">Cách làm ra</span></a>
+      <a href="https://www.instagram.com/onbooth._" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Booth links open the site in the visitor's language.
+  function syncLinks() {
+    var vi = document.documentElement.lang === "vi";
+    document.querySelectorAll("[data-booth]").forEach(function (a) { a.href = vi ? "https://www.onboothvn.com/vi" : "https://www.onboothvn.com"; });
+  }
+  syncLinks();
+  document.querySelectorAll("[data-set]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(syncLinks); }); });
+
+})();
+</script>
+<script src="/_shared/site.js" data-features="lang inapp" defer></script>
+</body>
+</html>
