@@ -1,0 +1,9 @@
+# Cloudflare Pages project. `npm run deploy` builds and uploads dist/ plus functions/.
+name = "baotrq"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+
+# Download counts from /go/<app>/<platform>. `npm run downloads` prints them.
+[[analytics_engine_datasets]]
+binding = "DOWNLOADS"
+dataset = "portfolio_downloads"

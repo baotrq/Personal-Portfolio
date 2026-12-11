@@ -1,13 +1,9 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ProjectCard from "@/components/ui/ProjectCard";
-import ProjectModal from "@/components/ui/ProjectModal";
-import { featuredProjects, projects, type Project } from "@/data/projects";
+import { featuredProjects, projects } from "@/data/projects";
 
 export default function Work() {
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
-
   return (
     <>
       <section id="work" className="relative py-28 md:py-36 px-6">
@@ -51,7 +47,6 @@ export default function Work() {
                 project={p}
                 size={i < 2 ? "lg" : "md"}
                 delay={(i % 2) * 0.1}
-                onOpen={setActiveProject}
               />
             ))}
           </div>
@@ -74,13 +69,6 @@ export default function Work() {
 
         </div>
       </section>
-
-      <ProjectModal
-        project={activeProject}
-        list={featuredProjects}
-        onSelect={setActiveProject}
-        onClose={() => setActiveProject(null)}
-      />
     </>
   );
 }

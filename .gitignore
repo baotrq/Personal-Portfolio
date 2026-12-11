@@ -8,3 +8,5 @@ dist/
 *.webp
 graphify-out/
 .claude/
+.wrangler/
+*.tsbuildinfo

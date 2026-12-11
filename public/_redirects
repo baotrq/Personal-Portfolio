@@ -1,0 +1,13 @@
+# Cloudflare Pages redirects. Old portfolio URLs and short names → the app sites.
+/projects/nhac-nheo     /nhacnheo/     301
+/projects/simpmusic     /nhacnheo/     301
+/simpmusic              /nhacnheo/     301
+/nhac-nheo              /nhacnheo/     301
+/projects/tu-be         /tube/         301
+/tu-be                  /tube/         301
+/streamtube             /tube/         301
+/projects/dex-layouts   /dex/          301
+/dex-layouts            /dex/          301
+/projects/roll          /roll/         301
+/projects/loop-widget   /loopwidget/   301
+/loop-widget            /loopwidget/   301

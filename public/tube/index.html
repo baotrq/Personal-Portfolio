@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu Bé — YouTube nhanh, không quảng cáo</title>
+<meta name="description" content="Tu Bé: a fast, ad-free YouTube client for Windows and Android, in Vietnamese and English. Free download.">
+<meta property="og:title" content="Tu Bé — YouTube nhanh, không quảng cáo">
+<meta property="og:description" content="A fast, ad-free YouTube client for Windows and Android. Free download.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="__SITE__/tube/">
+<meta property="og:image" content="__SITE__/tube/img/tube-watch.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23f2f2f2'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='%230b0b0c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,800&display=swap&subset=vietnamese" rel="stylesheet">
+<script>(function(){var s=null;try{s=localStorage.getItem("lang")}catch(e){}document.documentElement.lang=s||(/^vi/i.test(navigator.language||"")?"vi":"en")})()</script>
+<style>
+  :root {
+    --bg: #0b0b0c; --raise: #151517; --line: rgba(255,255,255,.09); --text: #f2f2f2;
+    --dim: rgba(242,242,242,.62); --faint: rgba(242,242,242,.38); --red: #ff1f1f;
+    --glass: rgba(255,255,255,.08); --glass-edge: rgba(255,255,255,.22);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--bg); color: var(--text); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html[lang="vi"] [data-l="en"], html[lang="en"] [data-l="vi"] { display: none !important; }
+  body { font: 400 17px/1.6 Inter, system-ui, sans-serif; overflow-x: clip; padding-bottom: 110px; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+  /* Liquid glass */
+  .glass {
+    background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+    -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid var(--glass-edge);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.06), 0 20px 50px rgba(0,0,0,.45);
+  }
+
+  /* Top */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -.02em; }
+  .logo i { width: 30px; height: 30px; border-radius: 9px; background: var(--text); display: grid; place-items: center; }
+  .logo i::after { content: ""; border-left: 10px solid var(--bg); border-top: 6.5px solid transparent; border-bottom: 6.5px solid transparent; margin-left: 3px; }
+  .lang { display: flex; border-radius: 99px; padding: 3px; }
+  .lang button { all: unset; cursor: pointer; padding: 7px 13px; border-radius: 99px; font: 600 13px/1 Inter, sans-serif; color: var(--dim); }
+  html[lang="vi"] .lang [data-set="vi"], html[lang="en"] .lang [data-set="en"] { background: var(--text); color: var(--bg); }
+
+  /* Hero */
+  .hero { text-align: center; padding: clamp(36px, 8vh, 90px) 0 30px; }
+  .hero h1 { font-size: clamp(64px, 13vw, 168px); font-weight: 800; letter-spacing: -.055em; line-height: .9; }
+  .hero .tag { font-size: clamp(20px, 2.6vw, 30px); font-weight: 500; letter-spacing: -.02em; margin-top: 18px; }
+  .hero .tag b { font-weight: 800; }
+  .hero .note { color: var(--dim); margin: 14px auto 0; max-width: 52ch; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; padding: 16px 24px; border-radius: 99px; font-weight: 600; transition: transform .2s; }
+  .cta:hover { transform: translateY(-2px); }
+  .cta.solid { background: var(--text); color: var(--bg); }
+  .cta small { font-weight: 500; opacity: .6; font-size: 13px; }
+
+  /* Ambient player */
+  .player { position: relative; margin: 70px auto 0; max-width: 1060px; }
+  .player .glow { position: absolute; inset: 6% 4%; z-index: 0; filter: blur(70px) saturate(1.8) brightness(1.1); opacity: .75; transform: scale(1.08); border-radius: 30px; }
+  .player .frame { position: relative; z-index: 1; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
+  .progress { position: relative; z-index: 1; height: 4px; background: rgba(255,255,255,.18); border-radius: 4px; margin: 16px 8px 0; overflow: hidden; }
+  .progress::after { content: ""; position: absolute; inset: 0; width: 38%; background: var(--red); border-radius: 4px; animation: play 14s linear infinite; }
+  @keyframes play { from { width: 8%; } to { width: 100%; } }
+
+  /* Sections */
+  section { padding: 110px 0 0; }
+  .label { font: 600 13px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 16px; }
+  h2 { font-size: clamp(36px, 5.2vw, 64px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .lead { color: var(--dim); max-width: 56ch; margin-top: 16px; font-size: 18px; }
+
+  /* Download */
+  .dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 40px; }
+  .card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 28px; border-radius: 28px; text-decoration: none; transition: transform .25s, border-color .25s; }
+  .card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.4); }
+  .card .os { font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+  .card .meta { color: var(--dim); font-size: 15px; }
+  .card .go { margin-top: 22px; display: inline-flex; align-self: flex-start; gap: 8px; align-items: center; padding: 12px 18px; border-radius: 99px; background: var(--text); color: var(--bg); font-weight: 600; font-size: 15px; }
+  .card .here { display: none; position: absolute; top: 24px; right: 24px; font: 600 11px/1 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px; border-radius: 99px; background: var(--red); color: #fff; }
+  .card.is-here .here { display: block; }
+  .card.is-here { border-color: rgba(255,31,31,.55); }
+  .under { color: var(--dim); font-size: 15px; margin-top: 18px; }
+  .under a { color: var(--text); }
+  .unsupported { margin-top: 18px; padding: 16px 20px; border-radius: 18px; border: 1px solid rgba(255,31,31,.5); background: rgba(255,31,31,.08); }
+
+  /* Features */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 40px; }
+  .feat { padding: 24px; border-radius: 22px; background: var(--raise); border: 1px solid var(--line); }
+  .feat b { display: block; font-size: 19px; letter-spacing: -.02em; margin-bottom: 6px; }
+  .feat span { color: var(--dim); font-size: 15.5px; }
+  .shots { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; margin-top: 18px; }
+  .shots img { border-radius: 16px; border: 1px solid var(--line); }
+
+  .android { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: center; }
+  .phones { display: flex; gap: 16px; justify-content: center; }
+  .phones img { width: 46%; max-width: 250px; border-radius: 28px; border: 1px solid var(--line); }
+  .phones img:last-child { transform: translateY(40px); }
+  .android ul { list-style: none; padding: 0; margin-top: 28px; display: grid; gap: 16px; }
+  .android li b { display: block; font-size: 18px; }
+  .android li span { color: var(--dim); font-size: 15.5px; }
+
+  /* Install */
+  details { border-bottom: 1px solid var(--line); }
+  details:first-of-type { border-top: 1px solid var(--line); margin-top: 32px; }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 22px 4px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-weight: 400; color: var(--faint); transition: transform .25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details ol { padding: 0 4px 26px 26px; color: var(--dim); display: grid; gap: 8px; }
+  details strong { color: var(--text); }
+  code { font: 500 .9em ui-monospace, monospace; background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 6px; color: var(--text); }
+
+  footer { margin-top: 120px; padding: 34px 0; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px; display: grid; gap: 10px; }
+  footer a { color: var(--dim); }
+
+  /* Floating liquid glass bar, like the Android app's */
+  .bar { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50;
+    display: flex; gap: 2px; padding: 6px; border-radius: 99px; }
+  .bar a { position: relative; z-index: 1; padding: 11px 18px; border-radius: 99px; text-decoration: none; font-weight: 600; font-size: 14px; color: var(--dim); white-space: nowrap; transition: color .2s; }
+  .bar a:hover, .bar a.on { color: var(--text); }
+  .bar .blob { position: absolute; z-index: 0; top: 6px; bottom: 6px; border-radius: 99px; background: rgba(255,255,255,.16);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35); transition: left .35s cubic-bezier(.3,1.4,.5,1), width .35s cubic-bezier(.3,1.4,.5,1), transform .2s; }
+  .bar.pressing .blob { transform: scale(1.12); }
+
+  @media (max-width: 820px) {
+    .dl, .grid, .shots, .android { grid-template-columns: 1fr; }
+    .bar a { padding: 10px 13px; font-size: 13px; }
+    .phones img:last-child { transform: translateY(24px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .progress::after { animation: none; width: 38%; } * { transition: none !important; } }
+</style>
+</head>
+<body data-app="tube">
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./"><i aria-hidden="true"></i>Tu Bé</a>
+    <div class="lang glass" role="group" aria-label="Language / Ngôn ngữ">
+      <button type="button" data-set="vi" lang="vi">VI</button>
+      <button type="button" data-set="en" lang="en">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-top:clamp(36px,8vh,90px)" id="top">
+      <h1>Tu Bé</h1>
+      <p class="tag"><span data-l="vi">YouTube <b>nhanh</b>, <b>không quảng cáo</b>.</span><span data-l="en">YouTube, <b>fast</b> and <b>ad-free</b>.</span></p>
+      <p class="note">
+        <span data-l="vi">Cho Windows và Android, tiếng Việt trước, tiếng Anh sau. Miễn phí.</span>
+        <span data-l="en">For Windows and Android, in Vietnamese and English. Free.</span>
+      </p>
+      <div class="cta-row">
+        <a class="cta solid" href="#tai-ve"><span data-l="vi">Tải về</span><span data-l="en">Download</span> <small data-version>v1.2.0</small></a>
+        <a class="cta glass" href="#windows"><span data-l="vi">Xem tính năng</span><span data-l="en">See features</span></a>
+      </div>
+      <div class="player">
+        <img class="glow" src="img/tube-watch.jpg" alt="" aria-hidden="true">
+        <div class="frame"><img src="img/tube-watch.jpg" width="1060" height="686" alt="Tu Bé on Windows: the watch page with an ambient glow of the video's colours around the player"></div>
+        <div class="progress" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="tai-ve">
+      <p class="label"><span data-l="vi">Tải về</span><span data-l="en">Download</span> · <span data-version>v1.2.0</span></p>
+      <h2><span data-l="vi">Chọn máy của bạn.</span><span data-l="en">Pick your device.</span></h2>
+      <div class="dl">
+        <a class="card glass" href="/go/tube/android" data-platform="android">
+          <span class="here"><span data-l="vi">Máy này</span><span data-l="en">This device</span></span>
+          <span class="os">Android</span>
+          <span class="meta">APK · <span data-size="android">5 MB</span></span>
+          <span class="go">↓ <span data-l="vi">Tải APK</span><span data-l="en">Get the APK</span></span>
+        </a>
+        <a class="card glass" href="/go/tube/windows" data-platform="windows">
+          <span class="here"><span data-l="vi">Máy này</span><span data-l="en">This device</span></span>
+          <span class="os">Windows</span>
+          <span class="meta">Setup .exe · x64 · <span data-size="windows">46 MB</span></span>
+          <span class="go">↓ <span data-l="vi">Tải bản cài</span><span data-l="en">Get the installer</span></span>
+        </a>
+      </div>
+      <p class="under">
+        <span data-l="vi">Không muốn cài? Có <a href="/go/tube/windows-zip">bản chạy liền (zip)</a> cho Windows. Các phiên bản cũ ở <a href="https://github.com/baotrq/TuBe/releases" target="_blank" rel="noreferrer">GitHub</a>.</span>
+        <span data-l="en">Rather not install? There's a <a href="/go/tube/windows-zip">portable zip</a> for Windows. Older versions are on <a href="https://github.com/baotrq/TuBe/releases" target="_blank" rel="noreferrer">GitHub</a>.</span>
+      </p>
+      <p class="unsupported" id="unsupported" hidden>
+        <span data-l="vi">Chưa có bản cho iPhone, iPad hay Mac. Mở trang này trên máy Android hoặc Windows nhé.</span>
+        <span data-l="en">There's no iPhone, iPad or Mac version yet. Open this page on an Android phone or a Windows PC.</span>
+      </p>
+    </section>
+
+    <section id="windows">
+      <p class="label">Windows</p>
+      <h2><span data-l="vi">Trình phát vừa khít video.</span><span data-l="en">A player that fits the video.</span></h2>
+      <p class="lead"><span data-l="vi">Khung phát đổi theo hình dạng video, nên video dọc hay 4:3 không bị viền đen trong khung 16:9.</span><span data-l="en">The player box follows the video's shape, so tall and 4:3 videos aren't letterboxed inside a 16:9 frame.</span></p>
+      <div class="grid">
+        <div class="feat"><b><span data-l="vi">Chế độ ánh sáng xung quanh</span><span data-l="en">Ambient mode</span></b><span><span data-l="vi">Một quầng sáng mềm theo màu video quanh khung phát, chỉnh được độ lan, mờ, sáng, đậm.</span><span data-l="en">A soft glow of the video's colours around the player, with sliders for spread, blur, brightness and saturation.</span></span></div>
+        <div class="feat"><b><span data-l="vi">Phụ đề như youtube.com</span><span data-l="en">Captions like youtube.com</span></b><span><span data-l="vi">Cùng kiểu chữ, chữ trơn không viền, kéo thanh trượt là đổi cỡ ngay.</span><span data-l="en">The same fonts, plain text with no outline, and a size slider that resizes as you drag.</span></span></div>
+        <div class="feat"><b><span data-l="vi">Cài đặt gọn gàng</span><span data-l="en">Settings, redesigned</span></b><span><span data-l="vi">Có tìm kiếm, trang phím tắt, và phần Nâng cao cho những tuỳ chọn ít dùng.</span><span data-l="en">Search, a Shortcuts page, and an Advanced section for the rarely used options.</span></span></div>
+        <div class="feat"><b><span data-l="vi">Chụp và quay màn hình</span><span data-l="en">Screenshots and recording</span></b><span><span data-l="vi">Ngay từ trình phát. Có thẻ, tải video, SponsorBlock (tắt cho tới khi bạn bật) và Return YouTube Dislike.</span><span data-l="en">Straight from the player. Tabs, downloads, SponsorBlock (off until you turn it on) and Return YouTube Dislike.</span></span></div>
+      </div>
+      <div class="shots">
+        <img src="img/tube-home.jpg" width="1060" height="686" loading="lazy" alt="Tu Bé home page on Windows">
+        <img src="img/tube-settings.jpg" width="1060" height="686" loading="lazy" alt="The redesigned Settings on Windows" style="align-self:end">
+      </div>
+    </section>
+
+    <section id="android" class="android">
+      <div class="phones">
+        <img src="img/tube-android-glass.jpg" width="720" height="1569" loading="lazy" alt="Android home with the floating liquid glass navigation bar">
+        <img src="img/tube-android-clear.jpg" width="720" height="1569" loading="lazy" alt="Android home with the transparent navigation bar">
+      </div>
+      <div>
+        <p class="label">Android</p>
+        <h2><span data-l="vi">Thanh điều hướng bằng kính lỏng.</span><span data-l="en">A navigation bar made of liquid glass.</span></h2>
+        <p class="lead"><span data-l="vi">Nhấn vào thanh, giọt kính chạy theo ngón tay, phồng lên và đi theo nó. Thả ra để mở thẻ đó. Giống thanh ở dưới trang này.</span><span data-l="en">Press the bar and the glass blob comes under your finger, swells and follows it; let go to open that tab. Like the bar at the bottom of this page.</span></p>
+        <ul>
+          <li><b><span data-l="vi">Ba kiểu thanh</span><span data-l="en">Three bar styles</span></b><span><span data-l="vi">Đặc, trong suốt (thấy trang mờ phía sau), hoặc kính lỏng nổi.</span><span data-l="en">Solid, transparent (the page shows through, blurred), or floating liquid glass.</span></span></li>
+          <li><b><span data-l="vi">Shorts mở tức thì</span><span data-l="en">Shorts start at once</span></b><span><span data-l="vi">Short tiếp theo được tải sẵn trong lúc bạn xem.</span><span data-l="en">The next Short is buffered while the current one plays.</span></span></li>
+          <li><b><span data-l="vi">Trình phát mini nổi</span><span data-l="en">Floating mini player</span></b><span><span data-l="vi">Vuốt video xuống thành cửa sổ nhỏ: kéo, chụm để đổi cỡ, hất đi để tắt.</span><span data-l="en">Swipe a video down into a small window: drag it, pinch to resize, fling it away.</span></span></li>
+          <li><b><span data-l="vi">Chụm để lấp đầy</span><span data-l="en">Pinch to fill</span></b><span><span data-l="vi">Ở toàn màn hình, chụm để video phủ kín màn hình như app YouTube.</span><span data-l="en">In fullscreen, pinch to fill the screen, like the YouTube app.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="cai-dat">
+      <p class="label"><span data-l="vi">Cách cài</span><span data-l="en">How to install</span></p>
+      <h2><span data-l="vi">Hai phút là xong.</span><span data-l="en">Two minutes, tops.</span></h2>
+      <details data-platform="android">
+        <summary>Android</summary>
+        <ol data-l="vi">
+          <li>Mở trang này <strong>trên điện thoại Android</strong> và bấm <a href="/go/tube/android">tải APK</a>.</li>
+          <li>Mở file <code>TuBe-android.apk</code> vừa tải (trong thông báo, hoặc <strong>Tệp → Tải xuống</strong>).</li>
+          <li>Nếu máy hỏi, bật <strong>Cho phép từ nguồn này</strong>, rồi quay lại.</li>
+          <li>Bấm <strong>Cài đặt</strong>. Nếu Google Play Protect cảnh báo, chọn <strong>Thêm chi tiết → Vẫn cài đặt</strong>, vì bản này không đến từ Play Store.</li>
+        </ol>
+        <ol data-l="en">
+          <li>Open this page <strong>on your Android phone</strong> and tap <a href="/go/tube/android">Get the APK</a>.</li>
+          <li>Open the downloaded <code>TuBe-android.apk</code>, from the notification or <strong>Files → Downloads</strong>.</li>
+          <li>If asked, allow installing from this source, then go back.</li>
+          <li>Tap <strong>Install</strong>. If Google Play Protect warns you, choose <strong>More details → Install anyway</strong>; it warns because this build isn't from the Play Store.</li>
+        </ol>
+      </details>
+      <details data-platform="windows">
+        <summary>Windows</summary>
+        <ol data-l="vi">
+          <li>Tải <a href="/go/tube/windows">bản cài <code>.exe</code></a> rồi bấm đúp để mở.</li>
+          <li>Nếu Windows hiện <strong>Windows protected your PC</strong>, bấm <strong>More info → Run anyway</strong>.</li>
+          <li>Làm theo trình cài. Sau đó tìm <strong>Tu Bé</strong> trong Start Menu.</li>
+        </ol>
+        <ol data-l="en">
+          <li>Download <a href="/go/tube/windows">the <code>.exe</code> installer</a> and double-click it.</li>
+          <li>If Windows shows <strong>Windows protected your PC</strong>, click <strong>More info → Run anyway</strong>.</li>
+          <li>Follow the installer, then find <strong>Tu Bé</strong> in the Start Menu.</li>
+        </ol>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p><span data-l="vi">Một dự án của</span><span data-l="en">A project by</span> <a href="/">Bảo Trương</a> · <a href="https://github.com/baotrq/TuBe" target="_blank" rel="noreferrer">GitHub</a></p>
+    <p>
+      <span data-l="vi">Tu Bé là bản fork cá nhân của <a href="https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop" target="_blank" rel="noreferrer">Stream Tube</a> (Avaneesh Inamdar, giấy phép MIT). Không liên kết với YouTube hay Google.</span>
+      <span data-l="en">Tu Bé is a personal fork of <a href="https://github.com/Avaneesh-Inamdar/Stream-Tube-Desktop" target="_blank" rel="noreferrer">Stream Tube</a> by Avaneesh Inamdar (MIT licence). Not affiliated with YouTube or Google.</span>
+    </p>
+  </footer>
+</div>
+
+<nav class="bar glass" aria-label="Sections">
+  <span class="blob" aria-hidden="true"></span>
+  <a href="#top"><span data-l="vi">Đầu trang</span><span data-l="en">Top</span></a>
+  <a href="#tai-ve"><span data-l="vi">Tải về</span><span data-l="en">Download</span></a>
+  <a href="#windows">Windows</a>
+  <a href="#android">Android</a>
+</nav>
+
+<script>
+  // The glass blob slides under the section you're in, and follows your finger while you hold the bar.
+  (function () {
+    var bar = document.querySelector(".bar"), blob = bar.querySelector(".blob");
+    var links = [].slice.call(bar.querySelectorAll("a"));
+    function moveTo(a) {
+      blob.style.left = a.offsetLeft + "px"; blob.style.width = a.offsetWidth + "px";
+      links.forEach(function (l) { l.classList.toggle("on", l === a); });
+    }
+    var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+    function onScroll() {
+      var y = window.scrollY + window.innerHeight * 0.4, current = links[0];
+      sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top + window.scrollY <= y) current = links[i]; });
+      moveTo(current);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    document.querySelectorAll("[data-set]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(onScroll); }); });
+    bar.addEventListener("pointerdown", function () { bar.classList.add("pressing"); });
+    bar.addEventListener("pointermove", function (e) {
+      if (!bar.classList.contains("pressing")) return;
+      var hit = links.filter(function (a) { var r = a.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right; })[0];
+      if (hit) moveTo(hit);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (t) { bar.addEventListener(t, function () { bar.classList.remove("pressing"); }); });
+    document.fonts && document.fonts.ready.then(onScroll);
+    onScroll();
+  })();
+</script>
+<script src="/_shared/site.js" data-features="lang device release inapp" defer></script>
+</body>
+</html>

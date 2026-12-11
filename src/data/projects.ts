@@ -1,4 +1,5 @@
-// Single source of truth for every project on the site (home grid, /projects, modal).
+// Single source of truth for every project on the portfolio (home grid, /projects, /projects/:slug).
+// Apps with a `site` have their own designed page in public/<name>/; cards link there instead.
 // Facts and numbers come from the showcase repos on github.com/baotrq — keep them in sync.
 
 const asset = (file: string) => `${import.meta.env.BASE_URL}media/${file}`;
@@ -34,13 +35,125 @@ export interface Project {
   gradient: string;
   monogram: string;
   links: { live?: string; code?: string; codeLabel?: string };
-  /** Competition result, shown as a trophy badge on cards and a banner in the modal. */
+  /** Competition result, shown as a trophy badge on cards and a banner on the project page. */
   award?: { place: string; title: string; event: string };
   note?: string;
   featured?: boolean;
+  /** The project's own website on this domain (its own design, served from public/<name>/). Cards link there. */
+  site?: string;
+  /** The site offers app downloads: shown as a Download badge and in "Get my apps". */
+  downloadable?: boolean;
 }
 
 export const projects: Project[] = [
+  {
+    slug: "tu-be",
+    site: "/tube/",
+    downloadable: true,
+    kind: "Mobile",
+    title: "Tu Bé",
+    tagline: "A fast, ad-free YouTube client.",
+    description:
+      "A YouTube client for Windows and Android, Vietnamese first and English second. My personal fork of Stream Tube, with a new look, a player that fits the video, ambient glow, captions that look like youtube.com, and a liquid glass navigation bar on Android that bends the page behind it.",
+    highlights: [
+      "The player box follows the video's shape, so tall and 4:3 videos aren't letterboxed inside a 16:9 frame.",
+      "Ambient mode: a soft glow of the video's colours around the player, with sliders for spread, blur, brightness, saturation, opacity and smoothing.",
+      "On Android, a floating liquid glass bar: press it and the glass blob comes under your finger, swells and follows it; over Shorts it folds into a small pill.",
+      "Shorts start at once: the next Short is buffered while the current one plays.",
+      "Swipe a video down into a floating mini player you can drag, pinch to resize and fling away.",
+      "Redesigned Settings with search, a Shortcuts page and an Advanced section; SponsorBlock and Return YouTube Dislike built in.",
+    ],
+    stats: [
+      { value: "0", label: "ads" },
+      { value: "2", label: "platforms" },
+      { value: "3", label: "nav bar styles" },
+      { value: "VI · EN", label: "languages" },
+    ],
+    tags: ["Rust", "Kotlin", "Android", "Windows"],
+    year: "Dec 2026",
+    role: "Fork · redesign & features",
+    status: "Released · Windows, Android",
+    cover: { kind: "image", src: asset("tube-watch.jpg"), alt: "Tu Bé on Windows: the watch page with an ambient glow around the player" },
+    media: [
+      { kind: "image", src: asset("tube-watch.jpg"), alt: "The Windows watch page with ambient glow" },
+    ],
+    gradient: "linear-gradient(135deg, #0A0A0A 0%, #2A1010 55%, #E02A2A 100%)",
+    monogram: "TB",
+    links: { code: "https://github.com/baotrq/TuBe", codeLabel: "GitHub" },
+    note: "Tu Bé is a personal fork of Stream Tube by Avaneesh Inamdar (MIT licence). Not affiliated with YouTube or Google.",
+    featured: true,
+  },
+  {
+    slug: "nhac-nheo",
+    site: "/nhacnheo/",
+    downloadable: true,
+    kind: "Mobile",
+    title: "Nhạc Nhẽo",
+    tagline: "A music client that feels handmade.",
+    description:
+      "My fork of the open-source SimpMusic client for YouTube Music, on Android, Windows and Mac. Free, no ads, and music keeps playing with the screen off. Lyrics light up word by word and are translated to be sung, a crossfade you can watch, and a car LED strip that follows each song's album art over a Bluetooth protocol I reverse-engineered.",
+    highlights: [
+      "Reverse-engineered the car LED strip controller's undocumented BLE protocol from Android's Bluetooth HCI snoop log.",
+      "Picks the dominant hue from the artwork's saturated pixels, then walks the colour wheel 2.5° every 33 ms so song changes glide instead of jump.",
+      "Tap to sound went from 3.10 s to 1.29 s on Wi-Fi, and from 4.40 s to 2.12 s on mobile data.",
+      "“Continue on the other phone”, with end-to-end-encrypted sign-in sync through my own Cloudflare Worker + D1.",
+      "Downloads are served from Cloudflare R2 behind stable /download links, and the Android app checks the same manifest for updates.",
+      "Lyrics fixes anyone can send from the app, published for every install, with a log and one-step revert.",
+    ],
+    stats: [
+      { value: "1.29 s", label: "tap to sound" },
+      { value: "3", label: "platforms" },
+      { value: "33 ms", label: "colour step" },
+      { value: "GPL-3", label: "open source" },
+    ],
+    tags: ["Kotlin Multiplatform", "Compose", "Bluetooth LE", "Cloudflare R2"],
+    year: "Oct – Dec 2026",
+    role: "Fork · features on top of upstream",
+    status: "Released · Android, Windows, Mac",
+    cover: { kind: "image", src: asset("nn-cover.jpg"), alt: "Nhạc Nhẽo: three phones showing synced lyrics, the player and a two-cover crossfade" },
+    media: [
+      { kind: "video", src: asset("simp-led.mp4"), poster: asset("simp-cover.jpg"), alt: "Real footage: the car's dash strip changes colour as the covers change" },
+    ],
+    gradient: "linear-gradient(135deg, #0A0A0A 0%, #2B2B2E 55%, #F4F3EF 100%)",
+    monogram: "NN",
+    links: { live: "https://nhacnheo.pages.dev", code: "https://github.com/baotrq/simpmusic-bao-showcase", codeLabel: "Showcase" },
+    note: "Built on SimpMusic by maxrave-dev and contributors: streaming, downloads, the equalizer, Cast and much more are theirs. It installs next to the official SimpMusic app and keeps its own data. On Windows and Mac the app is called SimpMusic.",
+    featured: true,
+  },
+  {
+    slug: "onbooth",
+    kind: "Web",
+    title: "ONBOOTH",
+    tagline: "Far apart, same strip.",
+    description:
+      "A virtual photobooth for friends in different places. Up to eight people join over live video, one synced countdown takes everyone's photo at once, and every browser composites the identical strip — no server ever touches an image.",
+    highlights: [
+      "One countdown on every device: the host sends a countdown length rather than a wall-clock time, so drifting phone clocks can't desync the shot.",
+      "Each device captures its own 960×720 still and sends it in chunks over the LiveKit data channel; a deterministic compositor makes every download pixel-identical.",
+      "Duo mode builds the shared frame locally for an instant preview, then silently upgrades each round to full quality after the roll.",
+      "Stays up on free tiers by round-robining rooms across several LiveKit accounts in Redis, with the account encoded in the room code.",
+      "Face-aware beauty mode with MediaPipe Face Landmarker; filters run as 3×4 colour matrices because iOS Safari ignores canvas filters.",
+    ],
+    stats: [
+      { value: "10,367", label: "users" },
+      { value: "4 wks", label: "to launch" },
+      { value: "130", label: "commits" },
+      { value: "8", label: "per booth" },
+    ],
+    tags: ["Next.js", "WebRTC · LiveKit", "MediaPipe", "Redis"],
+    year: "Jul 2026",
+    role: "Solo · design & engineering",
+    status: "Live · EN / VI",
+    cover: { kind: "image", src: asset("onbooth-cover.jpg"), alt: "The ONBOOTH landing page: a cream ticket on a red booth curtain" },
+    media: [
+      { kind: "image", src: asset("onbooth-strips.jpg"), alt: "Four real photo strips made with ONBOOTH" },
+      { kind: "image", src: asset("onbooth-cover.jpg"), alt: "The ONBOOTH landing page with Solo, Duo and Group modes" },
+    ],
+    gradient: "linear-gradient(135deg, #2A0703 0%, #7A170C 55%, #C93A2B 100%)",
+    monogram: "OB",
+    links: { live: "https://www.onboothvn.com", code: "https://github.com/baotrq/onbooth-showcase", codeLabel: "Showcase" },
+    featured: true,
+  },
   {
     slug: "pillars",
     kind: "Hardware",
@@ -125,6 +238,7 @@ export const projects: Project[] = [
   },
   {
     slug: "roll",
+    site: "/roll/",
     kind: "Mobile",
     title: "Roll",
     tagline: "Money habits, with a cat.",
@@ -157,38 +271,38 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "onbooth",
-    kind: "Web",
-    title: "ONBOOTH",
-    tagline: "Far apart, same strip.",
+    slug: "dex-layouts",
+    site: "/dex/",
+    downloadable: true,
+    kind: "Mobile",
+    title: "DeX Layouts",
+    tagline: "One tap, every app in its place.",
     description:
-      "A virtual photobooth for friends in different places. Up to eight people join over live video, one synced countdown takes everyone's photo at once, and every browser composites the identical strip — no server ever touches an image.",
+      "Save window layouts for Samsung DeX and open them in one go: each app lands exactly where you put it, and everything else gets out of the way. Built for the DeX screen in my car, and started from a Bixby Routine when the phone connects.",
     highlights: [
-      "One countdown on every device: the host sends a countdown length rather than a wall-clock time, so drifting phone clocks can't desync the shot.",
-      "Each device captures its own 960×720 still and sends it in chunks over the LiveKit data channel; a deterministic compositor makes every download pixel-identical.",
-      "Duo mode builds the shared frame locally for an instant preview, then silently upgrades each round to full quality after the roll.",
-      "Stays up on free tiers by round-robining rooms across several LiveKit accounts in Redis, with the account encoded in the room code.",
-      "Face-aware beauty mode with MediaPipe Face Landmarker; filters run as 3×4 colour matrices because iOS Safari ignores canvas filters.",
+      "DeX gives apps no way to move another app's window, so every step works around a platform limit.",
+      "Exact bounds: each app is launched with bounds computed from a 24 × 16 grid and the space above the DeX taskbar, waiting for the taskbar if a routine fires early.",
+      "Apps already open move into place: Android ignores launch bounds for an existing window, so it's relaunched with clear-task into its new slot.",
+      "An optional accessibility service closes the windows that aren't in the layout, bringing each to the front first because DeX ignores a covered window's X.",
+      "No internet permission and no libraries: plain Kotlin on the Android SDK.",
     ],
     stats: [
-      { value: "10,367", label: "users" },
-      { value: "4 wks", label: "to launch" },
-      { value: "130", label: "commits" },
-      { value: "8", label: "per booth" },
+      { value: "6", label: "windows per layout" },
+      { value: "20", label: "preset shapes" },
+      { value: "24×16", label: "grid" },
+      { value: "0", label: "libraries" },
     ],
-    tags: ["Next.js", "WebRTC · LiveKit", "MediaPipe", "Redis"],
-    year: "Jul 2026",
-    role: "Solo · design & engineering",
-    status: "Live · EN / VI",
-    cover: { kind: "image", src: asset("onbooth-cover.jpg"), alt: "The ONBOOTH landing page: a cream ticket on a red booth curtain" },
+    tags: ["Kotlin", "Android SDK", "Samsung DeX", "Accessibility"],
+    year: "Nov 2026",
+    role: "Solo",
+    status: "v1.0 · Android 11+",
+    cover: { kind: "image", src: asset("dex-editor.jpg"), alt: "The layout editor on a DeX screen: a three-column layout with Photos, Maps and Chrome" },
     media: [
-      { kind: "image", src: asset("onbooth-strips.jpg"), alt: "Four real photo strips made with ONBOOTH" },
-      { kind: "image", src: asset("onbooth-cover.jpg"), alt: "The ONBOOTH landing page with Solo, Duo and Group modes" },
+      { kind: "image", src: asset("dex-editor.jpg"), alt: "The editor on DeX: pick a shape, drag windows on a 24 × 16 grid, choose an app for each" },
     ],
-    gradient: "linear-gradient(135deg, #2A0703 0%, #7A170C 55%, #C93A2B 100%)",
-    monogram: "OB",
-    links: { live: "https://www.onboothvn.com", code: "https://github.com/baotrq/onbooth-showcase", codeLabel: "Showcase" },
-    featured: true,
+    gradient: "linear-gradient(135deg, #050A1F 0%, #14286E 55%, #3D6BFF 100%)",
+    monogram: "DL",
+    links: { code: "https://github.com/baotrq/dex-layouts-releases", codeLabel: "Releases" },
   },
   {
     slug: "amertate-rig",
@@ -257,39 +371,6 @@ export const projects: Project[] = [
     gradient: "linear-gradient(135deg, #04201D 0%, #0D4F47 55%, #1A9D92 100%)",
     monogram: "EG",
     links: { code: "https://github.com/baotrq/egg-gripper-showcase", codeLabel: "Showcase" },
-  },
-  {
-    slug: "simpmusic",
-    kind: "Mobile",
-    title: "SimpMusic (Bao)",
-    tagline: "A car that lights up to the album art.",
-    description:
-      "My fork of the open-source YouTube Music client. A car LED strip follows each song's album art over a Bluetooth protocol I reverse-engineered from HCI snoop logs; playback and encrypted sign-ins follow me between phones; the player is rebuilt for Samsung DeX.",
-    highlights: [
-      "Reverse-engineered the strip controller's undocumented BLE protocol from Android's Bluetooth HCI snoop log.",
-      "Picks the dominant hue from the artwork's saturated pixels, then walks the colour wheel 2.5° every 33 ms so song changes glide instead of jump.",
-      "“Continue on the other phone”, with end-to-end-encrypted sign-in sync through my own Cloudflare Worker + D1.",
-      "Romanized lyrics that light up word by word, and AI translations written to stay singable.",
-      "A layout for Samsung DeX and wide screens, plus a car mode with a self-filling offline library.",
-    ],
-    stats: [
-      { value: "26", label: "commits" },
-      { value: "6 days", label: "Oct 12–17" },
-      { value: "33 ms", label: "colour step" },
-      { value: "GPL-3", label: "open source" },
-    ],
-    tags: ["Kotlin Multiplatform", "Bluetooth LE", "Cloudflare Workers"],
-    year: "Oct 2026",
-    role: "Fork · features on top of upstream",
-    status: "Daily driver",
-    cover: { kind: "video", src: asset("simp-led.mp4"), poster: asset("simp-cover.jpg"), alt: "A car's LED strip changing colour to match each song's album art" },
-    media: [
-      { kind: "video", src: asset("simp-led.mp4"), poster: asset("simp-cover.jpg"), alt: "Real footage: the dash strip changes colour as the covers change" },
-    ],
-    gradient: "linear-gradient(135deg, #12081F 0%, #3A1458 55%, #FF3B5C 100%)",
-    monogram: "SM",
-    links: { code: "https://github.com/baotrq/simpmusic-bao-showcase", codeLabel: "Showcase" },
-    note: "SimpMusic is a FOSS client by maxrave-dev and contributors; this project covers only what I added in my fork.",
   },
   {
     slug: "ecyce",
@@ -394,6 +475,8 @@ export const projects: Project[] = [
   },
   {
     slug: "loop-widget",
+    site: "/loopwidget/",
+    cover: { kind: "image", src: `${import.meta.env.BASE_URL}loopwidget/editor.jpg`, alt: "The Loop Widget trim editor", fit: "contain", bg: "linear-gradient(135deg, #050B1A, #13305E)" },
     kind: "Mobile",
     title: "Loop Widget",
     tagline: "Looping videos on the iOS home screen.",
@@ -413,11 +496,12 @@ export const projects: Project[] = [
     tags: ["Swift", "SwiftUI", "WidgetKit"],
     year: "Oct 2026",
     role: "Solo",
-    status: "In development",
-    media: [],
+    status: "Coming soon to the App Store · iOS 26+",
+    media: [
+    ],
     gradient: "linear-gradient(135deg, #050B1A 0%, #13305E 55%, #4F8DF7 100%)",
     monogram: "LW",
-    links: {},
+    links: { live: "https://baotrq.github.io/loopwidget-site/" },
   },
   {
     slug: "lomostudio",
@@ -451,3 +535,18 @@ export const projects: Project[] = [
 export const projectKinds: ProjectKind[] = ["Hardware", "Mobile", "Web"];
 
 export const featuredProjects = projects.filter((p) => p.featured);
+
+/** Projects with something to install, for the "Get my apps" links. */
+export const downloadableProjects = projects.filter((p) => p.downloadable);
+
+/** Short or old names that should still land somewhere: a project slug, or a path. */
+export const slugAliases: Record<string, string> = {
+  simpmusic: "nhac-nheo", "nhac-nheo": "nhac-nheo", streamtube: "tu-be", "tu-be": "tu-be",
+  "dex-layouts": "dex-layouts", "loop-widget": "loop-widget",
+};
+
+export const findProject = (slug: string | undefined) => {
+  if (!slug) return undefined;
+  const s = slug.toLowerCase();
+  return projects.find((p) => p.slug === (slugAliases[s] ?? s));
+};
