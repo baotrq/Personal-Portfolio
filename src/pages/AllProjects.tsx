@@ -5,23 +5,25 @@ import { ArrowLeft } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ProjectCard from "@/components/ui/ProjectCard";
-import ProjectModal from "@/components/ui/ProjectModal";
-import { projects, projectKinds, type Project, type ProjectKind } from "@/data/projects";
+import { projects, projectKinds, type ProjectKind } from "@/data/projects";
 
-type Filter = "All" | ProjectKind;
+type Filter = "All" | "Apps" | ProjectKind;
 
 export default function AllProjects() {
   const [filter, setFilter] = useState<Filter>("All");
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   const visible = useMemo(
-    () => (filter === "All" ? projects : projects.filter((p) => p.kind === filter)),
+    () =>
+      filter === "All" ? projects
+      : filter === "Apps" ? projects.filter((p) => p.site)
+      : projects.filter((p) => p.kind === filter),
     [filter]
   );
 
   const filters: { label: Filter; count: number }[] = [
     { label: "All", count: projects.length },
     ...projectKinds.map((k) => ({ label: k, count: projects.filter((p) => p.kind === k).length })),
+    { label: "Apps", count: projects.filter((p) => p.site).length },
   ];
 
   return (
@@ -118,7 +120,7 @@ export default function AllProjects() {
                 transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
                 className="flex"
               >
-                <ProjectCard project={p} size="sm" delay={0.05 * i} onOpen={setActiveProject} />
+                <ProjectCard project={p} size="sm" delay={0.05 * i} />
               </motion.div>
             ))}
           </AnimatePresence>
@@ -133,13 +135,6 @@ export default function AllProjects() {
       </main>
 
       <Footer />
-
-      <ProjectModal
-        project={activeProject}
-        list={visible}
-        onSelect={setActiveProject}
-        onClose={() => setActiveProject(null)}
-      />
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { MoveRight } from "lucide-react";
+import { ArrowDown, MoveRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { projects } from "@/data/projects";
+import { downloadableProjects, projects } from "@/data/projects";
 
 function Hero() {
   const [titleNumber, setTitleNumber] = useState(0);
@@ -138,6 +138,25 @@ function Hero() {
           <Button size="lg" variant="outline" className="gap-2" asChild>
             <a href="#contact">Let's Collaborate</a>
           </Button>
+        </motion.div>
+
+        {/* Apps people come here for (TikTok bio traffic) */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 1.2, ease: [0.4, 0, 0.2, 1] }}
+          className="mt-8 flex flex-wrap items-center justify-center gap-2"
+        >
+          <span className="font-mono text-[0.62rem] tracking-[0.14em] uppercase text-white/35 mr-1">Get my apps</span>
+          {downloadableProjects.map((p) => (
+            <a
+              key={p.slug}
+              href={p.site}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] backdrop-blur px-3.5 py-1.5 text-sm text-white/70 hover:text-white hover:border-accent/50 transition-colors"
+            >
+              <ArrowDown className="w-3.5 h-3.5 text-accent-lit" /> {p.title}
+            </a>
+          ))}
         </motion.div>
       </div>
 

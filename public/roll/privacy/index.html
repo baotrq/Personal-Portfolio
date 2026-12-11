@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll — Privacy Policy</title>
+<meta name="description" content="What the Roll expense tracker reads, stores on your phone, and sends off your device.">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F8F0DF; --card: #FFFCF4; --card-alt: #F1E6D0; --sand: #E6D3AC;
+    --ink: #2B2119; --ink-soft: #4A3B2C; --muted: #6F604C;
+    --bow: #E14A2B; --leaf: #6E9B5B; --leaf-deep: #4E7A45; --gold: #E6A33A; --sky: #BFE3E0;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 500 16.5px/1.65 Nunito, system-ui, sans-serif;
+    background-image: radial-gradient(var(--sand) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 72px; }
+  h1, h2, h3 { font-family: "Baloo 2", Nunito, sans-serif; line-height: 1.15; margin: 0; }
+  h2 { font-size: 1.5rem; font-weight: 800; }
+  h3 { font-size: 1.1rem; font-weight: 600; }
+  p { margin: 0 0 12px; } p:last-child { margin-bottom: 0; }
+  a { color: var(--bow); font-weight: 700; text-underline-offset: 3px; }
+  code { font-size: .9em; background: var(--card-alt); padding: 1px 6px; border-radius: 6px; }
+
+  .sticker {
+    background: var(--card); border: 2.5px solid var(--ink); border-radius: var(--radius);
+    box-shadow: 0 4px 0 var(--ink); padding: 22px;
+  }
+  .stack > * + * { margin-top: 20px; }
+
+  /* Hero */
+  .hero { display: flex; gap: 18px; align-items: center; background: var(--card); }
+  .hero img { width: 92px; height: 92px; flex: none; border-radius: 26px; background: var(--card-alt); border: 2.5px solid var(--ink); }
+  .eyebrow { font: 800 .78rem/1 Nunito, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--bow); }
+  .hero h1 { font-size: clamp(2rem, 7vw, 2.8rem); font-weight: 800; margin: 6px 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: .82rem; font-weight: 700; padding: 3px 11px; border-radius: 999px; background: var(--card-alt); border: 2px solid var(--ink); white-space: nowrap; }
+  .lead { font-size: 1.08rem; color: var(--ink-soft); padding: 4px 6px; }
+
+  /* At a glance */
+  .glance { background: var(--sky); }
+  .glance ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+  .glance li { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 2px solid var(--ink); border-radius: 16px; padding: 12px 14px; }
+  .tick { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; background: var(--leaf); color: #fff; font-weight: 800; font-size: .9rem; }
+  .tick.warn { background: var(--gold); color: var(--ink); }
+
+  /* Table of contents */
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px; }
+  nav.toc a { color: var(--ink); text-decoration: none; font-size: .88rem; padding: 6px 13px; border-radius: 999px; background: var(--card); border: 2px solid var(--ink); box-shadow: 0 2px 0 var(--ink); }
+  nav.toc a:hover { background: var(--card-alt); }
+
+  /* Sections */
+  section { scroll-margin-top: 16px; }
+  .head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .badge { flex: none; width: 40px; height: 40px; border-radius: 13px; border: 2.5px solid var(--ink); display: grid; place-items: center; font-size: 1.25rem; }
+  .b-leaf { background: #D9E8CF; } .b-gold { background: #F7DFB2; } .b-bow { background: #F7D2C8; } .b-sky { background: var(--sky); } .b-sand { background: var(--card-alt); }
+  .tag { margin-left: auto; font-size: .75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 2px solid var(--ink); white-space: nowrap; }
+  .tag.local { background: var(--leaf); color: #fff; }
+  .tag.sent { background: var(--gold); }
+  .tag.opt { background: var(--card-alt); }
+
+  .rows { display: grid; gap: 10px; margin-bottom: 14px; }
+  .row { background: var(--paper); border-radius: 14px; padding: 12px 14px; border: 2px solid var(--sand); }
+  .row strong { display: block; font-weight: 800; }
+  .row span { color: var(--ink-soft); font-size: .95rem; }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 14px; font-size: .88rem; font-weight: 800; }
+  .flow span { padding: 5px 11px; border-radius: 10px; border: 2px solid var(--ink); background: var(--card-alt); }
+  .flow i { font-style: normal; color: var(--muted); }
+
+  ul.clean { margin: 0; padding-left: 20px; }
+  ul.clean li + li { margin-top: 6px; }
+  .muted { color: var(--muted); }
+
+  .contact { background: var(--ink); color: var(--card); border-color: var(--ink); box-shadow: 0 4px 0 var(--bow); text-align: center; }
+  .contact h2 { color: var(--card); }
+  .contact p { color: var(--sand); }
+  .btn { display: inline-block; margin-top: 8px; background: var(--bow); color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 16px; border: 2.5px solid var(--card); font-weight: 800; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 28px; }
+
+  @media (max-width: 520px) {
+    .hero { flex-direction: column; align-items: flex-start; }
+    .hero img { width: 76px; height: 76px; }
+    .sticker { padding: 18px; }
+    .head { flex-wrap: wrap; }
+    .head h2 { flex: 1 1 calc(100% - 60px); min-width: 0; font-size: 1.3rem; }
+    .tag { margin-left: 52px; }
+    .flow { flex-direction: column; align-items: flex-start; }
+    .flow i { transform: rotate(90deg); margin-left: 14px; }
+  }
+</style>
+</head>
+<body>
+<main class="stack">
+
+  <header class="sticker hero">
+    <img src="../icon.png" alt="Roll app icon: a black cat with a banknote and a red bow">
+    <div>
+      <div class="eyebrow">Roll · Expense tracker</div>
+      <h1>Privacy Policy</h1>
+      <div class="chips">
+        <span class="chip">Updated 27 Oct 2026</span>
+        <span class="chip">Android &amp; Wear OS</span>
+        <span class="chip"><code>com.bao.roll</code></span>
+      </div>
+    </div>
+  </header>
+
+  <p class="lead">Roll is a personal expense tracker. Your ledger lives on your phone. This page explains everything
+  Roll reads, stores on your device, and sends off your device, and why. Roll is developed by <strong>baotrq</strong>.</p>
+
+  <section class="sticker glance" id="summary">
+    <h2>At a glance</h2>
+    <ul>
+      <li><span class="tick">✓</span><span>No ads, no advertising ID, no analytics or tracking SDKs. We do not sell your data.</span></li>
+      <li><span class="tick">✓</span><span>Your financial records are stored on your phone. They are uploaded only if you sign in and have Roll Pro, which backs your ledger and receipt photos up to our server so you can use Roll on more than one phone.</span></li>
+      <li><span class="tick">✓</span><span>You can delete your account, and everything stored with it on our server, from inside the app at any time.</span></li>
+      <li><span class="tick warn">!</span><span>Some optional features send data off your device, each explained below: an account and Roll Pro's cloud backup (our server), purchases (Google Play and RevenueCat), voice speech recognition (your phone's speech service), and exchange rates for other currencies (ExchangeRate-API).</span></li>
+      <li><span class="tick">✓</span><span>Notification access, microphone and camera are optional. You can decline each and still use Roll.</span></li>
+    </ul>
+  </section>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#device">On your device</a>
+    <a href="#notifications">Notifications</a>
+    <a href="#voice">Microphone</a>
+    <a href="#categories">Category suggestions</a>
+    <a href="#wear">Wear OS</a>
+    <a href="#sync">Cloud sync</a>
+    <a href="#security">Security</a>
+    <a href="#choices">Your choices</a>
+  </nav>
+
+  <section class="sticker" id="device">
+    <div class="head"><span class="badge b-leaf" aria-hidden="true">📱</span><h2>Data stored only on your device</h2><span class="tag local">Stays on phone</span></div>
+    <div class="rows">
+      <div class="row"><strong>Accounts, balances, transactions, transfers, categories, budgets, savings goals, notes</strong><span>The core ledger you create.</span></div>
+      <div class="row"><strong>Receipt photos (camera or photo picker)</strong><span>Attached to an entry you choose. Roll uses the system photo picker and does not request broad storage access.</span></div>
+      <div class="row"><strong>Payment notifications you haven't reviewed yet</strong><span>If you grant notification access, supported bank/wallet alerts are parsed into a draft entry (amount, merchant, alert text) and kept until you confirm or dismiss it.</span></div>
+      <div class="row"><strong>Names and icons of installed apps</strong><span>Shown in the account icon picker so you can pick a bank app's icon. Processed on the device only.</span></div>
+      <div class="row"><strong>Settings, pet/game progress, language</strong><span>App preferences.</span></div>
+    </div>
+    <p>This data is deleted when you delete it in the app, clear Roll's storage, or uninstall Roll.
+    Android cloud backup is disabled for Roll. If you use <em>Backup</em> or <em>Export CSV</em>, Roll creates a file and
+    hands it to the Android share sheet; where it goes after that is your choice.</p>
+  </section>
+
+  <section class="sticker" id="notifications">
+    <div class="head"><span class="badge b-bow" aria-hidden="true">🔔</span><h2>Notification access</h2><span class="tag opt">Optional</span></div>
+    <p>If you turn it on, Android lets Roll read the app name, title and text of notifications you receive. Roll uses this
+    only to detect supported bank and wallet payment alerts and prepare an entry for you to review. Notifications from
+    other apps, and alerts Roll does not recognise, are ignored and not stored. Notification content is processed on your
+    device and is not sent to us. You can turn access off at any time in Android settings.</p>
+  </section>
+
+  <section class="sticker" id="voice">
+    <div class="head"><span class="badge b-gold" aria-hidden="true">🎙️</span><h2>Microphone &amp; speech recognition</h2><span class="tag opt">Optional</span></div>
+    <p>Roll listens only while the voice-logging sheet is open. Speech is converted to text by the speech recognition service
+    on your phone (for example Google's). Roll uses the on-device recogniser when available; otherwise your phone's
+    speech service may process the audio over the internet under that provider's own privacy policy. Roll does not record,
+    store or upload audio itself.</p>
+  </section>
+
+  <section class="sticker" id="categories">
+    <div class="head"><span class="badge b-gold" aria-hidden="true">🏷️</span><h2>Category suggestions</h2><span class="tag local">Stays on phone</span></div>
+    <p>After a voice entry, Roll suggests a category by matching the words in your note against your own categories,
+    on your phone. Nothing about the entry is sent anywhere to do this, and you can change the category before saving.</p>
+  </section>
+
+  <section class="sticker" id="wear">
+    <div class="head"><span class="badge b-sky" aria-hidden="true">⌚</span><h2>Wear OS companion</h2></div>
+    <p>If you pair the Wear OS app, entries and pending captures move between your phone and watch through Google Play
+    services' Wear data layer. They are not sent to us.</p>
+  </section>
+
+  <section class="sticker" id="sync">
+    <div class="head"><span class="badge b-sand" aria-hidden="true">☁️</span><h2>Accounts, Roll Pro &amp; cloud backup</h2><span class="tag sent">Optional · leaves phone</span></div>
+    <p>An account is optional; Roll works fully without one. If you create one, we store your email address, a user ID and
+    (if you sign up with email) a password, which our authentication provider keeps only as a secure hash. If you sign in
+    with Google, Google tells us your email address and name. To confirm a new email address or reset a password we email
+    you a one-time code. You can also choose your language for these emails, which we keep with your account.</p>
+    <p>With Roll Pro, Roll uploads over HTTPS and keeps on our server: your accounts and jars, transactions (amounts,
+    currencies, notes, dates, categories), categories, budgets, people you split with and what you owe each other,
+    repayment plans, custom jar images, your home currency, and your receipt photos and short receipt videos. Receipt
+    photos upload only on Wi-Fi. Photos of people you add, your cat and game progress stay on your phone. Without Pro,
+    nothing from your ledger is uploaded even when you are signed in.</p>
+    <p>This data is stored with Supabase (our database, file storage and sign-in provider) in Singapore and is visible only
+    to your account. It is kept until you delete it in the app or delete your account.</p>
+  </section>
+
+  <section class="sticker" id="purchases">
+    <div class="head"><span class="badge b-gold" aria-hidden="true">💳</span><h2>Purchases</h2><span class="tag sent">Leaves phone</span></div>
+    <p>Roll Pro is sold through Google Play. Google handles payment; we never see your card or payment details. We use
+    RevenueCat to check purchases: it receives your Roll user ID and your Google Play purchase records (product, price,
+    dates, renewal and cancellation status), and tells our server whether your account has Pro.</p>
+  </section>
+
+  <section class="sticker" id="rates">
+    <div class="head"><span class="badge b-sky" aria-hidden="true">💱</span><h2>Exchange rates</h2><span class="tag sent">Leaves phone</span></div>
+    <p>When you log an amount in another currency, Roll fetches the current exchange rate from ExchangeRate-API
+    (open.er-api.com). The request contains only the currency code; like any web request it reveals your IP address to
+    that service. No amounts or notes are sent.</p>
+  </section>
+
+  <section class="sticker" id="security">
+    <div class="head"><span class="badge b-leaf" aria-hidden="true">🔒</span><h2>Security</h2></div>
+    <p>All network traffic uses HTTPS. An optional fingerprint lock protects the app on your device. Roll does not
+    request location, contacts, SMS, call logs or accessibility access.</p>
+  </section>
+
+  <section class="sticker" id="children">
+    <div class="head"><span class="badge b-sand" aria-hidden="true">🔞</span><h2>Children</h2></div>
+    <p>Roll is a personal finance app intended for adults and is not directed at children.</p>
+  </section>
+
+  <section class="sticker" id="choices">
+    <div class="head"><span class="badge b-bow" aria-hidden="true">🗑️</span><h2>Your choices &amp; deletion</h2></div>
+    <ul class="clean">
+      <li>Decline or revoke notification, microphone and camera permissions at any time in Android settings.</li>
+      <li>Delete any entry or photo inside Roll; it is also removed from our server on the next sync. Uninstalling Roll removes all on-device data.</li>
+      <li>Delete your account in Roll › Profile &amp; sync › Delete account. This removes your account and everything stored
+      with it on our server — ledger, people, plans, receipt photos and videos — straight away; copies in our provider's
+      backups expire within 30 days. A Google Play subscription is not cancelled by this: cancel it in Google Play.
+      You can also <a href="../delete-account/">ask us to delete your account</a> without the app.</li>
+      <li>For questions or requests, email <a href="mailto:tdmbao2005@gmail.com">tdmbao2005@gmail.com</a>.</li>
+    </ul>
+  </section>
+
+  <section class="sticker" id="changes">
+    <div class="head"><span class="badge b-sky" aria-hidden="true">📝</span><h2>Changes</h2></div>
+    <p>We will update this page when Roll's data handling changes and change the date above.</p>
+  </section>
+
+  <section class="sticker contact">
+    <h2>Questions?</h2>
+    <p>Developer: baotrq</p>
+    <a class="btn" href="mailto:tdmbao2005@gmail.com">tdmbao2005@gmail.com</a>
+  </section>
+
+  <footer>Roll · <code>com.bao.roll</code> · Last updated 27 October 2026</footer>
+</main>
+</body>
+</html>

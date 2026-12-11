@@ -37,14 +37,11 @@ export default function Footer() {
             <p className="font-mono text-[0.68rem] tracking-[0.16em] uppercase text-white/30 mb-4">Highlights</p>
             <ul className="grid sm:grid-cols-2 gap-x-6">
               {featuredProjects.map((p) => {
-                const href = p.links.live ?? p.links.code;
                 const stat = p.stats[0];
                 return (
                   <li key={p.slug} className="border-t border-white/[0.06]">
                     <a
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer"
+                      href={p.site ?? `${import.meta.env.BASE_URL}projects/${p.slug}`}
                       className="group flex items-center justify-between gap-4 py-3.5"
                     >
                       <span className="min-w-0">

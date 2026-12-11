@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeX Layouts — One tap, every app in its place</title>
+<meta name="description" content="Save window layouts for Samsung DeX and open them in one tap: every app lands exactly where you put it. Free APK for Android 11+.">
+<meta property="og:title" content="DeX Layouts — One tap, every app in its place">
+<meta property="og:description" content="Save window layouts for Samsung DeX and open them in one tap. Free download.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="__SITE__/dex/">
+<meta property="og:image" content="__SITE__/dex/img/dex-editor.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F3F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233E6BFF'/%3E%3Crect x='12' y='14' width='18' height='36' rx='4' fill='white'/%3E%3Crect x='34' y='14' width='18' height='16' rx='4' fill='white' opacity='.8'/%3E%3Crect x='34' y='34' width='18' height='16' rx='4' fill='white' opacity='.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<script>(function(){var s=null;try{s=localStorage.getItem("lang")}catch(e){}document.documentElement.lang=s||(/^vi/i.test(navigator.language||"")?"vi":"en")})()</script>
+<style>
+  :root {
+    --bg: #F2F3F7; --card: #FFFFFF; --ink: #111216; --dim: #5C6070; --faint: #9095A3; --line: #E2E4EB;
+    --blue: #3E6BFF; --blue-deep: #1428A0; --blue-soft: #E6ECFF; --r: 28px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--bg); color: var(--ink); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html[lang="vi"] [data-l="en"], html[lang="en"] [data-l="vi"] { display: none !important; }
+  body { font: 400 17px/1.6 Lexend, system-ui, sans-serif; overflow-x: clip; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .card { background: var(--card); border-radius: var(--r); }
+
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; font-size: 19px; }
+  .logo i { width: 36px; height: 36px; border-radius: 11px; background: var(--blue); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; padding: 7px; }
+  .logo i b { background: #fff; border-radius: 3px; }
+  .logo i b:first-child { grid-row: span 2; }
+  .lang { display: flex; background: var(--card); border-radius: 99px; padding: 4px; }
+  .lang button { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 99px; font: 500 13px/1 Lexend, sans-serif; color: var(--dim); }
+  html[lang="vi"] .lang [data-set="vi"], html[lang="en"] .lang [data-set="en"] { background: var(--ink); color: #fff; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: center; padding: 40px 0 90px; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 500; color: var(--blue-deep); background: var(--blue-soft); padding: 8px 14px; border-radius: 99px; }
+  .hero h1 { font-size: clamp(46px, 6.6vw, 84px); font-weight: 600; letter-spacing: -.045em; line-height: 1; margin: 20px 0 18px; }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero p { color: var(--dim); font-size: 19px; max-width: 34ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; padding: 16px 24px; border-radius: 99px; border: 0; cursor: pointer; font-family: inherit; font-size: 16px; transition: transform .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--blue); color: #fff; }
+  .btn.primary:hover { background: var(--blue-deep); }
+  .btn.ghost { background: var(--card); color: var(--ink); }
+  .btn small { opacity: .7; font-size: 13px; }
+
+  /* The DeX screen demo */
+  .monitor { background: #1B1D24; border-radius: 22px; padding: 12px; box-shadow: 0 40px 80px rgba(20, 40, 160, .18); }
+  .screen { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden;
+    background: radial-gradient(120% 90% at 20% 10%, #5B7BFF 0%, #2B3A86 45%, #161A33 100%); }
+  .win { position: absolute; border-radius: 9px; overflow: hidden; background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.3);
+    display: flex; flex-direction: column;
+    left: var(--x0); top: var(--y0); width: var(--w0); height: var(--h0);
+    transition: left .7s cubic-bezier(.3,1.2,.4,1), top .7s cubic-bezier(.3,1.2,.4,1), width .7s cubic-bezier(.3,1.2,.4,1), height .7s cubic-bezier(.3,1.2,.4,1), opacity .4s, transform .4s; }
+  .arranged .win { left: var(--x1); top: var(--y1); width: var(--w1); height: var(--h1); }
+  .win .t { flex: none; height: 16px; display: flex; align-items: center; gap: 5px; padding: 0 7px; background: #F1F2F6; font: 500 8px/1 Lexend, sans-serif; color: #444; }
+  .win .t i { width: 7px; height: 7px; border-radius: 2px; }
+  .win .b { flex: 1; }
+  .win.stray { transition-delay: 0s; }
+  .arranged .win.stray { opacity: 0; transform: scale(.85); }
+  .taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 8%; background: rgba(15,17,28,.75); display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+  .taskbar span { width: 14px; height: 14px; border-radius: 4px; background: rgba(255,255,255,.35); }
+  .taskbar .l { background: var(--blue); }
+  .demo-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; color: var(--faint); font-size: 14px; }
+  .demo-row button { all: unset; cursor: pointer; font: 500 14px/1 Lexend, sans-serif; color: var(--blue); padding: 8px 4px; }
+
+  section { padding: 0 0 110px; }
+  .label { font-size: 14px; font-weight: 500; color: var(--blue); margin-bottom: 10px; }
+  h2 { font-size: clamp(34px, 4.6vw, 56px); font-weight: 600; letter-spacing: -.04em; line-height: 1.05; }
+  .lead { color: var(--dim); max-width: 58ch; margin-top: 14px; font-size: 18px; }
+
+  /* Download */
+  .dl { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; margin-top: 36px; }
+  .dl .main { padding: 34px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; position: relative; transition: transform .2s, box-shadow .2s; }
+  .dl .main:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(20,40,160,.12); }
+  .dl .main .os { font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; padding-right: 96px; }
+  .dl .main .meta { color: var(--dim); }
+  .dl .main .go { margin-top: 18px; align-self: flex-start; }
+  .here { display: none; position: absolute; top: 28px; right: 28px; background: var(--blue-soft); color: var(--blue-deep); font-size: 13px; font-weight: 500; padding: 7px 12px; border-radius: 99px; }
+  .is-here .here { display: block; }
+  .dl .needs { padding: 30px; }
+  .dl .needs h3 { font-size: 19px; font-weight: 600; margin-bottom: 12px; }
+  .dl .needs ul { list-style: none; padding: 0; display: grid; gap: 10px; color: var(--dim); font-size: 15.5px; }
+  .dl .needs li::before { content: "✓"; color: var(--blue); font-weight: 700; margin-right: 10px; }
+  .unsupported { margin-top: 16px; padding: 18px 22px; border-radius: 20px; background: #FFF4E5; color: #7A4B00; }
+
+  /* Features */
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+  .feat { padding: 26px; }
+  .feat .ic { width: 44px; height: 44px; border-radius: 14px; background: var(--blue-soft); display: grid; place-items: center; margin-bottom: 16px; }
+  .feat .ic svg { width: 22px; height: 22px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .feat b { display: block; font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .feat span { color: var(--dim); font-size: 15.5px; }
+
+  .gallery { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; margin-top: 36px; }
+  .gallery figure { padding: 16px; }
+  .gallery img { border-radius: 16px; }
+  .gallery figcaption { color: var(--dim); font-size: 14.5px; padding: 12px 4px 2px; }
+  .gallery .stack { display: grid; gap: 16px; }
+
+  /* How it opens */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; counter-reset: s; }
+  .step { padding: 24px; position: relative; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+  .step b { display: block; font-weight: 600; margin-bottom: 6px; }
+  .step span { color: var(--dim); font-size: 15px; }
+
+  details { background: var(--card); border-radius: 22px; margin-top: 14px; }
+  summary { cursor: pointer; list-style: none; padding: 22px 26px; font-size: 20px; font-weight: 600; display: flex; justify-content: space-between; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--faint); font-weight: 400; transition: transform .25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details ol { padding: 0 26px 24px 48px; color: var(--dim); display: grid; gap: 8px; }
+  details strong { color: var(--ink); font-weight: 600; }
+  .privacy { margin-top: 14px; padding: 22px 26px; background: var(--blue-soft); color: var(--blue-deep); border-radius: 22px; font-size: 15.5px; }
+
+  footer { padding: 30px 0 50px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; color: var(--dim); font-size: 15px; }
+  footer nav { display: flex; gap: 20px; }
+  footer a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  footer a:hover { color: var(--blue); }
+
+  @media (max-width: 880px) {
+    .hero, .dl, .gallery { grid-template-columns: 1fr; }
+    .feats { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 540px) { .feats, .steps { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body data-app="dex">
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./"><i aria-hidden="true"><b></b><b></b><b></b></i>DeX Layouts</a>
+    <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+      <button type="button" data-set="vi" lang="vi">VI</button>
+      <button type="button" data-set="en" lang="en">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom:90px">
+      <div>
+        <span class="eyebrow">Samsung DeX · Android 11+</span>
+        <h1>
+          <span data-l="en">One tap. Every app <em>in its place.</em></span>
+          <span data-l="vi">Một chạm. Mọi app <em>vào đúng chỗ.</em></span>
+        </h1>
+        <p>
+          <span data-l="en">Save window layouts for Samsung DeX and open them in one go. Everything else gets out of the way.</span>
+          <span data-l="vi">Lưu bố cục cửa sổ cho Samsung DeX và mở chúng trong một lần chạm. Những cửa sổ khác tự dọn đi.</span>
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#tai-ve">↓ <span data-l="en">Download free</span><span data-l="vi">Tải miễn phí</span> <small data-version>v1.0</small></a>
+          <a class="btn ghost" href="#cach-mo"><span data-l="en">How it works</span><span data-l="vi">Cách hoạt động</span></a>
+        </div>
+      </div>
+      <div>
+        <div class="monitor">
+          <div class="screen" id="screen" role="img" aria-label="A DeX screen: scattered windows snap into a three-column layout">
+            <div class="win" style="--x0:8%;--y0:30%;--w0:44%;--h0:46%;--x1:1%;--y1:2%;--w1:32%;--h1:88%"><div class="t"><i style="background:#34A853"></i>Maps</div><div class="b" style="background:linear-gradient(135deg,#DDEFD9,#BFE0F2)"></div></div>
+            <div class="win" style="--x0:38%;--y0:10%;--w0:40%;--h0:40%;--x1:34%;--y1:2%;--w1:32%;--h1:88%"><div class="t"><i style="background:#EA4335"></i>Photos</div><div class="b" style="background:linear-gradient(160deg,#FFD9C9,#F6A6A0 60%,#B07AD8)"></div></div>
+            <div class="win" style="--x0:56%;--y0:42%;--w0:36%;--h0:44%;--x1:67%;--y1:2%;--w1:32%;--h1:43%"><div class="t"><i style="background:#4285F4"></i>Chrome</div><div class="b" style="background:repeating-linear-gradient(#fff 0 10px,#EEF0F5 10px 13px)"></div></div>
+            <div class="win" style="--x0:20%;--y0:6%;--w0:30%;--h0:30%;--x1:67%;--y1:47%;--w1:32%;--h1:43%"><div class="t"><i style="background:#FF3B5C"></i>Music</div><div class="b" style="background:linear-gradient(135deg,#2B2B2E,#FF3B5C)"></div></div>
+            <div class="win stray" style="--x0:60%;--y0:8%;--w0:26%;--h0:26%;--x1:60%;--y1:8%;--w1:26%;--h1:26%"><div class="t"><i style="background:#999"></i>Notes</div><div class="b" style="background:#FFF8D6"></div></div>
+            <div class="taskbar" aria-hidden="true"><span class="l"></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="demo-row">
+          <span><span data-l="en">Your car's DeX screen, before and after.</span><span data-l="vi">Màn hình DeX trên xe, trước và sau.</span></span>
+          <button type="button" id="replay"><span data-l="en">Open layout ▶</span><span data-l="vi">Mở bố cục ▶</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tai-ve">
+      <p class="label"><span data-l="en">Download</span><span data-l="vi">Tải về</span></p>
+      <h2><span data-l="en">Free. No ads. No internet permission.</span><span data-l="vi">Miễn phí. Không quảng cáo. Không cần mạng.</span></h2>
+      <div class="dl">
+        <a class="card main" href="/go/dex/android" data-platform="android">
+          <span class="here"><span data-l="en">This device</span><span data-l="vi">Máy này</span></span>
+          <span class="os">Android · Samsung DeX</span>
+          <span class="meta">APK · <span data-version>v1.0</span> · <span data-size="android">2 MB</span></span>
+          <span class="btn primary go">↓ <span data-l="en">Download APK</span><span data-l="vi">Tải APK</span></span>
+        </a>
+        <div class="card needs">
+          <h3><span data-l="en">You'll need</span><span data-l="vi">Bạn cần</span></h3>
+          <ul>
+            <li><span data-l="en">A Samsung phone or tablet with DeX</span><span data-l="vi">Điện thoại hoặc tablet Samsung có DeX</span></li>
+            <li>Android 11 <span data-l="en">or later</span><span data-l="vi">trở lên</span></li>
+            <li><span data-l="en">An external screen, or your car's DeX display</span><span data-l="vi">Màn hình ngoài, hoặc màn DeX trên xe</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="unsupported" id="unsupported" hidden>
+        <span data-l="en">DeX Layouts runs on Samsung Android devices only. There's no iPhone, Windows or Mac version.</span>
+        <span data-l="vi">DeX Layouts chỉ chạy trên máy Samsung Android. Không có bản cho iPhone, Windows hay Mac.</span>
+      </p>
+    </section>
+
+    <section>
+      <p class="label"><span data-l="en">What you get</span><span data-l="vi">Có gì</span></p>
+      <h2><span data-l="en">Built for the DeX screen in my car.</span><span data-l="vi">Làm cho màn hình DeX trên xe của mình.</span></h2>
+      <div class="feats">
+        <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="14" y="13" width="7" height="7" rx="2"/></svg></div><b><span data-l="en">Up to 6 windows</span><span data-l="vi">Tối đa 6 cửa sổ</span></b><span><span data-l="en">20 preset shapes or your own, on a 24 × 16 grid.</span><span data-l="vi">20 mẫu có sẵn hoặc tự vẽ, trên lưới 24 × 16.</span></span></div>
+        <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><b><span data-l="en">Open in one tap</span><span data-l="vi">Mở trong một chạm</span></b><span><span data-l="en">Every app opens at its exact size and spot on the DeX screen.</span><span data-l="vi">Mỗi app mở đúng kích thước và vị trí trên màn DeX.</span></span></div>
+        <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></div><b><span data-l="en">Only the layout stays</span><span data-l="vi">Chỉ giữ bố cục</span></b><span><span data-l="en">Windows that aren't part of it are closed first.</span><span data-l="vi">Cửa sổ không thuộc bố cục được đóng trước.</span></span></div>
+        <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><b><span data-l="en">Open apps move too</span><span data-l="vi">App đang mở cũng dời chỗ</span></b><span><span data-l="en">Apps already open move into their new slot.</span><span data-l="vi">App đã mở sẵn được dời vào ô mới.</span></span></div>
+        <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v6M12 22v-4M5 12H2M22 12h-3"/><circle cx="12" cy="12" r="4"/></svg></div><b><span data-l="en">Bixby Routines</span><span data-l="vi">Bixby Routines</span></b><span><span data-l="en">Quick-open icons Layout 1–5, e.g. when the phone connects to the car.</span><span data-l="vi">Biểu tượng mở nhanh Layout 1–5, ví dụ khi điện thoại kết nối với xe.</span></span></div>
+        <div class="card feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><b>English · Tiếng Việt</b><span><span data-l="en">English by default, Vietnamese one tap away.</span><span data-l="vi">Mặc định tiếng Anh, đổi sang tiếng Việt một chạm.</span></span></div>
+      </div>
+      <div class="gallery">
+        <figure class="card"><img src="img/dex-editor.jpg" width="1116" height="936" loading="lazy" alt="The layout editor on a DeX screen: a three-column layout with Photos, Maps and Chrome"><figcaption><span data-l="en">The editor: pick a shape, drag windows on the grid, choose an app for each.</span><span data-l="vi">Trình chỉnh: chọn khung, kéo cửa sổ trên lưới, chọn app cho từng ô.</span></figcaption></figure>
+        <div class="stack">
+          <figure class="card"><img src="img/dex-layouts.jpg" width="1116" height="536" loading="lazy" alt="Two saved layouts with their shapes, app icons and Open buttons"><figcaption><span data-l="en">Your layouts, ready to open.</span><span data-l="vi">Bố cục đã lưu, sẵn sàng mở.</span></figcaption></figure>
+          <figure class="card" style="display:flex;gap:16px;align-items:center"><img src="img/dex-onboarding.jpg" width="540" height="1117" loading="lazy" alt="The first setup step, with English and Vietnamese buttons" style="width:42%"><figcaption><span data-l="en">Three-step setup.</span><span data-l="vi">Cài đặt ba bước.</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="cach-mo">
+      <p class="label"><span data-l="en">How a layout opens</span><span data-l="vi">Bố cục mở ra thế nào</span></p>
+      <h2><span data-l="en">DeX doesn't let apps move other windows. So every step works around it.</span><span data-l="vi">DeX không cho app dời cửa sổ của app khác. Nên mỗi bước đều phải lách qua.</span></h2>
+      <div class="steps">
+        <div class="card step"><b><span data-l="en">Hop to DeX</span><span data-l="vi">Sang màn DeX</span></b><span><span data-l="en">Started on the phone? It waits for DeX and its taskbar first.</span><span data-l="vi">Bấm từ điện thoại? App chờ DeX và thanh tác vụ hiện xong.</span></span></div>
+        <div class="card step"><b><span data-l="en">Clear the rest</span><span data-l="vi">Dọn cửa sổ thừa</span></b><span><span data-l="en">Brings each other window to the front and taps its X; DeX ignores a covered one.</span><span data-l="vi">Đưa từng cửa sổ thừa lên trên rồi bấm X; DeX bỏ qua cửa sổ đang bị che.</span></span></div>
+        <div class="card step"><b><span data-l="en">Launch with bounds</span><span data-l="vi">Mở đúng khung</span></b><span><span data-l="en">Each app starts with bounds from the grid and the space above the taskbar.</span><span data-l="vi">Mỗi app được mở với khung tính từ lưới và phần màn hình phía trên thanh tác vụ.</span></span></div>
+        <div class="card step"><b><span data-l="en">Move the stubborn ones</span><span data-l="vi">Dời app cứng đầu</span></b><span><span data-l="en">Already-open apps ignore bounds, so they're relaunched into their slot.</span><span data-l="vi">App đã mở sẵn bỏ qua khung, nên được mở lại vào đúng ô.</span></span></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="label"><span data-l="en">How to install</span><span data-l="vi">Cách cài</span></p>
+      <h2><span data-l="en">Three steps.</span><span data-l="vi">Ba bước.</span></h2>
+      <details data-platform="android">
+        <summary>Android</summary>
+        <ol data-l="en">
+          <li>On your Samsung phone, <a href="/go/dex/android">download the APK</a> and open it. Allow installing from that source if Android asks.</li>
+          <li>Open <strong>DeX Layouts</strong> and follow the three-step setup.</li>
+          <li>Turn on Accessibility for <strong>DeX Layouts: close other apps</strong> (Settings › Accessibility › Installed apps). Greyed out? Settings › Apps › DeX Layouts › ⋮ › <strong>Allow restricted settings</strong>, then try again.</li>
+        </ol>
+        <ol data-l="vi">
+          <li>Trên điện thoại Samsung, <a href="/go/dex/android">tải APK</a> rồi mở. Cho phép cài từ nguồn này nếu Android hỏi.</li>
+          <li>Mở <strong>DeX Layouts</strong> và làm theo ba bước cài đặt.</li>
+          <li>Bật Trợ năng cho <strong>DeX Layouts: close other apps</strong> (Cài đặt › Hỗ trợ › Ứng dụng đã cài). Nút bị mờ? Cài đặt › Ứng dụng › DeX Layouts › ⋮ › <strong>Cho phép cài đặt bị hạn chế</strong>, rồi thử lại.</li>
+        </ol>
+      </details>
+      <p class="privacy">
+        <span data-l="en">The accessibility service only finds and taps the close button on DeX windows that aren't in your layout. It reads nothing else and sends nothing anywhere: the app has no internet permission. <a href="privacy/">Privacy policy</a></span>
+        <span data-l="vi">Dịch vụ trợ năng chỉ tìm và bấm nút đóng trên các cửa sổ DeX không thuộc bố cục. Nó không đọc gì khác và không gửi gì đi: app không có quyền truy cập mạng. <a href="privacy/">Chính sách quyền riêng tư</a></span>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span><span data-l="en">A project by</span><span data-l="vi">Một dự án của</span> <a href="/">Bảo Trương</a></span>
+    <nav>
+      <a href="privacy/"><span data-l="en">Privacy</span><span data-l="vi">Quyền riêng tư</span></a>
+      <a href="https://github.com/baotrq/dex-layouts-releases/releases" target="_blank" rel="noreferrer"><span data-l="en">All releases</span><span data-l="vi">Các phiên bản</span></a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+  // Scattered → arranged → scattered, like tapping Open on a layout. Plays once in view, then on the button.
+  (function () {
+    var screen = document.getElementById("screen"), timer;
+    function play() {
+      clearTimeout(timer);
+      screen.classList.remove("arranged");
+      timer = setTimeout(function () { screen.classList.add("arranged"); }, 700);
+    }
+    document.getElementById("replay").addEventListener("click", play);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { screen.classList.add("arranged"); return; }
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { play(); o.disconnect(); } }, { threshold: .5 }).observe(screen);
+  })();
+</script>
+<script src="/_shared/site.js" data-features="lang device release inapp" defer></script>
+</body>
+</html>

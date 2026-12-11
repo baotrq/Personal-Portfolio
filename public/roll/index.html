@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll — Money habits, with a cat.</title>
+<meta name="description" content="A cat-themed expense tracker where logging takes seconds: snap it, say it, or let your bank alert do it. Android, Wear OS, iOS and web.">
+<meta property="og:title" content="Roll — Money habits, with a cat.">
+<meta property="og:description" content="Snap it, say it, or let your bank alert do it. A black cat named Roll keeps you honest.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="__SITE__/roll/">
+<meta property="og:image" content="__SITE__/roll/img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F8F0DF">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<script>(function(){var s=null;try{s=localStorage.getItem("lang")}catch(e){}document.documentElement.lang=s||(/^vi/i.test(navigator.language||"")?"vi":"en")})()</script>
+<style>
+  :root {
+    --paper: #F8F0DF; --card: #FFFCF4; --card-alt: #F1E6D0; --sand: #E6D3AC;
+    --ink: #2B2119; --ink-soft: #4A3B2C; --muted: #6F604C;
+    --bow: #E14A2B; --leaf: #6E9B5B; --leaf-deep: #4E7A45; --gold: #E6A33A; --sky: #BFE3E0;
+    --radius: 22px; --pop: 4px 4px 0 var(--ink);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html[lang="vi"] [data-l="en"], html[lang="en"] [data-l="vi"] { display: none !important; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font: 500 17px/1.6 Nunito, system-ui, sans-serif;
+    background-image: radial-gradient(var(--sand) 1px, transparent 1px);
+    background-size: 22px 22px;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { font-family: "Baloo 2", Nunito, sans-serif; line-height: 1.05; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--bow); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Sticker primitives */
+  .sticker { background: var(--card); border: 2.5px solid var(--ink); border-radius: var(--radius); box-shadow: var(--pop); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer;
+    font: 800 17px/1 Nunito, sans-serif; padding: 16px 24px; border-radius: 99px;
+    border: 2.5px solid var(--ink); box-shadow: var(--pop); background: var(--card); color: var(--ink);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.red { background: var(--bow); color: #fff; }
+  .pill { display: inline-block; font: 800 12px/1 Nunito, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    padding: 8px 12px; border-radius: 99px; border: 2px solid var(--ink); background: var(--gold); }
+
+  /* Top bar */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 26px/1 "Baloo 2", sans-serif; }
+  .brand img { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--ink); }
+  .lang { display: flex; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; background: var(--card); }
+  .lang button { all: unset; cursor: pointer; padding: 8px 13px; font: 800 13px/1 Nunito, sans-serif; }
+  html[lang="vi"] .lang [data-set="vi"], html[lang="en"] .lang [data-set="en"] { background: var(--ink); color: var(--paper); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; padding: 36px 0 80px; }
+  .hero h1 { font-size: clamp(56px, 9vw, 112px); font-weight: 800; letter-spacing: -.02em; }
+  .hero h1 .bow { color: var(--bow); }
+  .hero .sub { font-size: clamp(18px, 2vw, 22px); color: var(--ink-soft); margin: 18px 0 30px; max-width: 30ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .soon { font-weight: 700; color: var(--muted); font-size: 15px; margin-top: 18px; }
+  .cat { position: relative; transform: rotate(2.5deg); }
+  .cat img { border-radius: calc(var(--radius) - 3px); }
+  .bubble {
+    position: absolute; left: -26px; bottom: -28px; max-width: 290px; transform: rotate(-3deg);
+    background: var(--card); border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: var(--pop);
+    padding: 14px 16px; font: 800 16px/1.35 Nunito, sans-serif;
+  }
+  .bubble::before { content: ""; position: absolute; right: 34px; top: -14px; width: 22px; height: 22px; background: var(--card);
+    border-left: 2.5px solid var(--ink); border-top: 2.5px solid var(--ink); transform: rotate(45deg); }
+
+  /* Roast toy */
+  .roast { margin: 0 auto 90px; padding: 26px; display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; background: var(--card-alt); }
+  .roast h2 { font-size: 30px; margin-bottom: 4px; }
+  .roast p { color: var(--muted); }
+  .levels { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .levels button { all: unset; cursor: pointer; padding: 10px 16px; border-radius: 99px; border: 2px solid var(--ink); font: 800 14px/1 Nunito, sans-serif; background: var(--card); }
+  .levels button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .say { font: 800 clamp(20px, 2.6vw, 28px)/1.3 "Baloo 2", sans-serif; min-height: 2.6em; }
+  .say::before { content: "“"; color: var(--bow); }
+  .say::after { content: "”"; color: var(--bow); }
+
+  /* Ways to log */
+  .head { text-align: center; margin-bottom: 40px; }
+  .head h2 { font-size: clamp(38px, 5vw, 60px); font-weight: 800; }
+  .head p { color: var(--muted); margin-top: 8px; font-size: 18px; }
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-bottom: 100px; }
+  .way { padding: 18px 18px 22px; display: flex; flex-direction: column; }
+  .way:nth-child(2) { transform: translateY(28px); }
+  .way .shot { border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--paper); margin-bottom: 18px; }
+  .way h3 { font-size: 28px; margin-bottom: 6px; }
+  .way h3 small { display: block; font: 800 12px/1 Nunito, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--bow); margin-bottom: 6px; }
+  .way p { color: var(--ink-soft); font-size: 16px; }
+  .way .quote { margin-top: 12px; font-weight: 800; color: var(--leaf-deep); }
+
+  /* Yard */
+  .yard { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: center; margin-bottom: 100px; }
+  .yard .phone { max-width: 340px; justify-self: center; transform: rotate(-2deg); }
+  .yard h2 { font-size: clamp(38px, 5vw, 58px); margin-bottom: 14px; }
+  .yard ul { list-style: none; padding: 0; display: grid; gap: 12px; margin-top: 22px; }
+  .yard li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; }
+  .yard li b { display: block; font-family: "Baloo 2", sans-serif; font-size: 19px; }
+  .yard li span { color: var(--muted); font-size: 15.5px; }
+  .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); margin-top: 6px; }
+
+  /* More */
+  .more { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 100px; }
+  .more .sticker { padding: 18px; }
+  .more img { border: 2px solid var(--ink); border-radius: 14px; margin-bottom: 14px; }
+  .more h3 { font-size: 21px; margin-bottom: 4px; }
+  .more p { font-size: 15px; color: var(--muted); }
+
+  /* Get it */
+  .get { padding: 40px; text-align: center; background: var(--leaf); color: #fff; margin-bottom: 70px; position: relative; }
+  .get h2 { font-size: clamp(36px, 5vw, 56px); }
+  .get p { max-width: 52ch; margin: 12px auto 26px; font-size: 18px; color: #F4F8EF; }
+  .get .actions { justify-content: center; }
+  .get .btn { color: var(--ink); }
+  .platforms { margin-top: 22px; font-weight: 800; font-size: 14px; letter-spacing: .04em; }
+
+  footer { border-top: 2.5px dashed var(--sand); padding: 30px 0 50px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 15px; color: var(--muted); }
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a { font-weight: 800; color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .hero, .yard, .roast { grid-template-columns: 1fr; }
+    .hero { padding-top: 8px; gap: 60px; }
+    .cat { max-width: 520px; margin: 0 auto; }
+    .bubble { left: 10px; }
+    .ways { grid-template-columns: 1fr; max-width: 460px; margin-left: auto; margin-right: auto; }
+    .way:nth-child(2) { transform: none; }
+    .more { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="40" height="40">Roll</a>
+    <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+      <button type="button" data-set="vi" lang="vi">VI</button>
+      <button type="button" data-set="en" lang="en">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="pill"><span data-l="vi">Sắp ra mắt</span><span data-l="en">Pre-release</span></span>
+        <h1 style="margin-top:18px">
+          <span data-l="en">Money habits, with a <span class="bow">cat.</span></span>
+          <span data-l="vi">Tiêu tiền có <span class="bow">mèo</span> trông.</span>
+        </h1>
+        <p class="sub">
+          <span data-l="en">Logging takes seconds: snap it, say it, or let your bank alert do it. Roll keeps you honest.</span>
+          <span data-l="vi">Ghi chi tiêu trong vài giây: chụp một tấm, nói một câu, hoặc để thông báo ngân hàng tự ghi. Roll lo phần nhắc nhở.</span>
+        </p>
+        <div class="actions">
+          <a class="btn red" href="https://roll-finance.vercel.app" target="_blank" rel="noreferrer">
+            <span data-l="en">Open Roll on the web →</span><span data-l="vi">Mở Roll trên web →</span>
+          </a>
+          <a class="btn" href="#ways"><span data-l="en">How it works</span><span data-l="vi">Xem cách dùng</span></a>
+        </div>
+        <p class="soon">
+          <span data-l="en">Android, Wear OS, iPhone and Apple Watch apps are coming to the stores.</span>
+          <span data-l="vi">Ứng dụng Android, Wear OS, iPhone và Apple Watch sắp lên cửa hàng.</span>
+        </p>
+      </div>
+      <figure class="cat sticker">
+        <img src="img/cat.jpg" width="957" height="770" alt="Roll: a black cat holding a banknote, with a red bow, in a garden of coins">
+        <figcaption class="bubble" aria-live="polite" id="hero-bubble">
+          <span data-l="en">Under budget. Who are you and what did you do with my human?</span>
+          <span data-l="vi">Chưa vượt hạn mức. Bạn là ai và đã làm gì chủ của tui?</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="roast sticker" aria-labelledby="roast-h">
+      <div>
+        <h2 id="roast-h"><span data-l="en">Pick your roast</span><span data-l="vi">Chọn độ cay</span></h2>
+        <p><span data-l="en">Go over budget and Roll lets you know.</span><span data-l="vi">Tiêu lố là Roll lên tiếng.</span></p>
+        <div class="levels" role="group" aria-label="Roast level">
+          <button type="button" data-roast="0" aria-pressed="true"><span data-l="en">Gentle</span><span data-l="vi">Nhẹ nhàng</span></button>
+          <button type="button" data-roast="1" aria-pressed="false"><span data-l="en">Spicy</span><span data-l="vi">Cay</span></button>
+          <button type="button" data-roast="2" aria-pressed="false"><span data-l="en">Savage</span><span data-l="vi">Cay xé</span></button>
+        </div>
+      </div>
+      <p class="say" id="roast-say" aria-live="polite"></p>
+    </section>
+
+    <section id="ways">
+      <div class="head">
+        <h2><span data-l="en">Three ways to log. All fast.</span><span data-l="vi">Ba cách ghi. Cách nào cũng nhanh.</span></h2>
+        <p><span data-l="en">Most budgeting apps fail at the boring part: writing things down. Roll starts there.</span><span data-l="vi">Phần chán nhất của quản lý tiền là ghi chép. Roll giải quyết nó trước tiên.</span></p>
+      </div>
+      <div class="ways">
+        <article class="way sticker">
+          <div class="shot"><img src="img/camera.jpg" width="548" height="1184" loading="lazy" alt="The camera-first log: a square viewfinder with category and jar pills"></div>
+          <h3><small>01</small><span data-l="en">Snap it</span><span data-l="vi">Chụp</span></h3>
+          <p><span data-l="en">Shoot the thing you bought, not the receipt. Type the amount, done. Your spending becomes a photo diary.</span><span data-l="vi">Chụp món bạn mua, không cần hoá đơn. Nhập số tiền là xong. Chi tiêu thành một cuốn nhật ký ảnh.</span></p>
+        </article>
+        <article class="way sticker">
+          <div class="shot"><img src="img/bank.jpg" width="548" height="1184" loading="lazy" alt="Bank payment notifications turned into one-tap entries"></div>
+          <h3><small>02</small><span data-l="en">Let the bank do it</span><span data-l="vi">Để ngân hàng ghi</span></h3>
+          <p><span data-l="en">Roll reads supported bank payment alerts on your phone and turns each into a one-tap entry. Nothing leaves the phone.</span><span data-l="vi">Roll đọc thông báo thanh toán của các ngân hàng được hỗ trợ ngay trên máy và biến mỗi cái thành một lần chạm. Không gì rời khỏi điện thoại.</span></p>
+        </article>
+        <article class="way sticker">
+          <div class="shot"><img src="img/voice.jpg" width="548" height="1184" loading="lazy" alt="Voice logging in English and Vietnamese"></div>
+          <h3><small>03</small><span data-l="en">Say it</span><span data-l="vi">Nói</span></h3>
+          <p><span data-l="en">English or Vietnamese, shorthand included. From the phone, a Quick Settings tile or your watch.</span><span data-l="vi">Tiếng Việt hay tiếng Anh, viết tắt cũng hiểu. Từ điện thoại, ô Cài đặt nhanh hay đồng hồ.</span></p>
+          <p class="quote"><span data-l="en">“Breakfast 40k.”</span><span data-l="vi">“Bốn mươi nghìn ăn sáng.”</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="yard">
+      <div class="phone sticker"><img src="img/yard.jpg" width="548" height="1184" loading="lazy" alt="The yard: a pixel-art garden with today's spend and the daily allowance" style="border-radius:19px"></div>
+      <div>
+        <span class="pill" style="background:var(--sky)"><span data-l="en">The yard</span><span data-l="vi">Khu vườn</span></span>
+        <h2 style="margin-top:14px"><span data-l="en">A garden that grows with your habits.</span><span data-l="vi">Khu vườn lớn lên theo thói quen của bạn.</span></h2>
+        <p style="color:var(--ink-soft)"><span data-l="en">Your home screen is a pixel-art garden: today's spend, what's left of your allowance, and Roll's verdict on your day.</span><span data-l="vi">Màn hình chính là một khu vườn pixel: hôm nay tiêu bao nhiêu, hạn mức còn lại, và lời phán của Roll.</span></p>
+        <ul>
+          <li class="sticker"><i class="dot" style="background:var(--gold)"></i><div><b><span data-l="en">Daily allowance</span><span data-l="vi">Hạn mức mỗi ngày</span></b><span><span data-l="en">Know what you can still spend today at a glance.</span><span data-l="vi">Liếc qua là biết hôm nay còn tiêu được bao nhiêu.</span></span></div></li>
+          <li class="sticker"><i class="dot" style="background:var(--leaf)"></i><div><b><span data-l="en">Treats and streaks</span><span data-l="vi">Phần thưởng và chuỗi ngày</span></b><span><span data-l="en">Stay under budget to earn treats and unlock new cats.</span><span data-l="vi">Tiêu trong hạn mức để nhận quà và mở khoá mèo mới.</span></span></div></li>
+          <li class="sticker"><i class="dot" style="background:var(--bow)"></i><div><b><span data-l="en">Never spammy</span><span data-l="vi">Không làm phiền</span></b><span><span data-l="en">Two nudges a day at most, and payment reminders before they're due.</span><span data-l="vi">Tối đa hai lời nhắc mỗi ngày, và nhắc thanh toán trước hạn.</span></span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="head">
+        <h2><span data-l="en">Everything real money needs.</span><span data-l="vi">Đủ cho chuyện tiền thật.</span></h2>
+      </div>
+      <div class="more">
+        <article class="sticker"><img src="img/money.jpg" width="548" height="1184" loading="lazy" alt="Jars, cards and loans"><h3><span data-l="en">Jars & people</span><span data-l="vi">Hũ tiền & bạn bè</span></h3><p><span data-l="en">Jars in any currency, credit cards, loans, and who owes whom.</span><span data-l="vi">Hũ tiền đủ loại tiền tệ, thẻ tín dụng, khoản vay, ai nợ ai.</span></p></article>
+        <article class="sticker"><img src="img/stats.jpg" width="548" height="1184" loading="lazy" alt="Day, week, month and year stats"><h3><span data-l="en">See where it went</span><span data-l="vi">Tiền đi đâu</span></h3><p><span data-l="en">“Food leads at 31%. Not a crisis. A pattern.”</span><span data-l="vi">“Ăn uống chiếm 31%. Chưa phải khủng hoảng. Là thói quen.”</span></p></article>
+        <article class="sticker"><img src="img/wear.jpg" width="450" height="450" loading="lazy" alt="The Wear OS companion"><h3><span data-l="en">On your wrist</span><span data-l="vi">Trên cổ tay</span></h3><p><span data-l="en">Dictate an amount on Wear OS or Apple Watch; the phone saves it.</span><span data-l="vi">Đọc số tiền trên Wear OS hoặc Apple Watch, điện thoại tự lưu.</span></p></article>
+        <article class="sticker" style="background:var(--card-alt)"><h3 style="margin-top:4px"><span data-l="en">Offline first</span><span data-l="vi">Không cần mạng</span></h3><p style="margin-bottom:14px"><span data-l="en">The phone is the source of truth and works without an account. Roll Pro adds sync and receipt-photo backup.</span><span data-l="vi">Mọi thứ nằm trên điện thoại, dùng được không cần tài khoản. Roll Pro thêm đồng bộ và sao lưu ảnh hoá đơn.</span></p><h3><span data-l="en">Private</span><span data-l="vi">Riêng tư</span></h3><p><span data-l="en">Bank alerts are read on-device. Row-level security on every synced table.</span><span data-l="vi">Thông báo ngân hàng được đọc ngay trên máy. Mọi dữ liệu đồng bộ đều được khoá theo người dùng.</span></p></article>
+      </div>
+    </section>
+
+    <section class="get sticker">
+      <h2><span data-l="en">Try Roll today.</span><span data-l="vi">Dùng thử Roll ngay.</span></h2>
+      <p><span data-l="en">The web dashboard is live now. The phone and watch apps are on their way to Google Play and the App Store.</span><span data-l="vi">Bản web đã dùng được. Ứng dụng điện thoại và đồng hồ đang trên đường lên Google Play và App Store.</span></p>
+      <div class="actions">
+        <a class="btn" href="https://roll-finance.vercel.app" target="_blank" rel="noreferrer"><span data-l="en">Open Roll on the web →</span><span data-l="vi">Mở Roll trên web →</span></a>
+      </div>
+      <p class="platforms">Android · Wear OS · iOS · watchOS · Web &nbsp;·&nbsp; English · Tiếng Việt</p>
+    </section>
+  </main>
+
+  <footer>
+    <span><span data-l="en">A project by</span><span data-l="vi">Một dự án của</span> <a href="/">Bảo Trương</a></span>
+    <nav>
+      <a href="privacy/"><span data-l="en">Privacy policy</span><span data-l="vi">Chính sách quyền riêng tư</span></a>
+      <a href="delete-account/"><span data-l="en">Delete your account</span><span data-l="vi">Xoá tài khoản</span></a>
+      <a href="https://github.com/baotrq/roll-showcase" target="_blank" rel="noreferrer"><span data-l="en">How it's built</span><span data-l="vi">Cách làm</span></a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+  var roasts = {
+    en: ["You went a little over. Tomorrow's a new day.", "Over budget again? Bold strategy.", "I've seen cats manage money better. I am one."],
+    vi: ["Lố một chút thôi. Mai làm lại nhé.", "Lại vượt hạn mức? Chiến thuật táo bạo đấy.", "Mèo còn giữ tiền giỏi hơn bạn. Mà tui là mèo nè."]
+  };
+  var level = 0;
+  function sayRoast() {
+    var lang = document.documentElement.lang === "en" ? "en" : "vi";
+    document.getElementById("roast-say").textContent = roasts[lang][level];
+  }
+  document.querySelectorAll("[data-roast]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      level = +b.dataset.roast;
+      document.querySelectorAll("[data-roast]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      sayRoast();
+    });
+  });
+  document.querySelectorAll("[data-set]").forEach(function (b) { b.addEventListener("click", function () { setTimeout(sayRoast); }); });
+  sayRoast();
+</script>
+<script src="/_shared/site.js" data-features="lang" defer></script>
+</body>
+</html>
