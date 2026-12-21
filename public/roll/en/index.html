@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll: Cat Expense Tracker for Android and iPhone</title>
+<meta name="description" content="A cute expense tracker with a cat that judges your spending. Log by photo, voice or keypad and keep to a daily allowance. Free, no ads, for Android and iPhone.">
+<link rel="canonical" href="https://baotrq.pages.dev/roll/en/">
+<link rel="alternate" hreflang="vi" href="https://baotrq.pages.dev/roll/">
+<link rel="alternate" hreflang="en" href="https://baotrq.pages.dev/roll/en/">
+<link rel="alternate" hreflang="x-default" href="https://baotrq.pages.dev/roll/en/">
+<meta name="apple-itunes-app" content="app-id=6844654095">
+<meta property="og:title" content="Roll: Cat Expense Tracker for Android and iPhone">
+<meta property="og:description" content="Snap it or say it, and the spend is logged. Go over your allowance and the cat speaks up.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://baotrq.pages.dev/roll/en/">
+<meta property="og:image" content="https://baotrq.pages.dev/roll/img/hero.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="826">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "MobileApplication",
+ "@id": "https://baotrq.pages.dev/roll/#app",
+ "name": "Roll: Cat Expense Tracker",
+ "alternateName": [
+  "Roll",
+  "Roll: Mèo chi tiêu"
+ ],
+ "url": "https://baotrq.pages.dev/roll/en/",
+ "description": "A cute expense tracker with a cat that judges your spending. Log by photo, voice or keypad and keep to a daily allowance. Free, no ads, for Android and iPhone.",
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "Android, iOS 17",
+ "inLanguage": [
+  "vi",
+  "en"
+ ],
+ "image": "https://baotrq.pages.dev/roll/img/hero.jpg",
+ "isAccessibleForFree": true,
+ "featureList": [
+  "Photo expense logging",
+  "Voice expense logging in English and Vietnamese",
+  "Daily spending allowance",
+  "Needs, wants and savings budget",
+  "Money jars and saving goals",
+  "Bill splitting with friends"
+ ],
+ "downloadUrl": [
+  "https://play.google.com/store/apps/details?id=com.bao.roll",
+  "https://apps.apple.com/us/app/roll-cat-expense-tracker/id6844654095"
+ ],
+ "sameAs": [
+  "https://play.google.com/store/apps/details?id=com.bao.roll",
+  "https://apps.apple.com/app/id6844654095",
+  "https://github.com/baotrq/roll-showcase"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Bảo Trương",
+  "url": "https://baotrq.pages.dev/"
+ },
+ "offers": [
+  {
+   "@type": "Offer",
+   "name": "Roll",
+   "price": "0",
+   "priceCurrency": "USD"
+  },
+  {
+   "@type": "Offer",
+   "name": "Roll Pro, monthly",
+   "price": "1.49",
+   "priceCurrency": "USD"
+  },
+  {
+   "@type": "Offer",
+   "name": "Roll Pro, yearly",
+   "price": "9.99",
+   "priceCurrency": "USD"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "en",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is Roll?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Roll (“Roll: Cat Expense Tracker” on the stores) is a personal expense tracker for Android and iPhone, made in Vietnam by Bảo Trương. You log spending by photo, voice or keypad, set a daily allowance, and a black cat named Roll comments on how you spend."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Roll free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The free version has no ads, needs no account, and includes unlimited voice and keypad logging plus 10 photo logs a day. New users get 14 days of Roll Pro free, no card needed. After that, Roll Pro is US$1.49 a month or US$9.99 a year in the United States; prices vary by country."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I log expenses by voice?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Say “forty thousand, lunch” and Roll hears the amount and picks the category. It understands English and Vietnamese, and you review the entry before it is saved."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Roll log bank notifications automatically?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On Android, Roll Pro reads payment notifications on your phone and drafts an entry for you to confirm. It is built around Vietnamese banks and wallets, including Techcombank, MB Bank, BIDV, VietinBank, ACB, VPBank, TPBank, MoMo and ZaloPay. iPhone apps cannot read other apps’ notifications, so there you set up a Shortcut that passes the alert to Roll. Roll never signs in to your bank and never moves money."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the daily allowance work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You pick an amount for each day. Only spending counts against it; income and moves between your own jars do not. Finish the day within it and your streak grows and the cat earns treats. Go over, and Roll scolds you, as gently or as savagely as you chose."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need an account or an internet connection?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Your ledger lives on your phone and you can log offline. You only need an account to buy Roll Pro, which backs up your ledger and syncs it across phones."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is my spending data stored?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On your phone. It is uploaded only if you sign in and have Roll Pro, and only your account can see it. Receipt photos are backed up on Android and stay on the phone on iPhone. Roll has no ads and no tracking tools, and you can delete your account and everything stored with it from inside the app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do the Android and iPhone versions differ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both have photo, voice and keypad logging, widgets, the daily allowance, jars and the cat yard. Android adds bank notification logging, a Quick Settings tile and a Wear OS companion. iPhone adds Lock Screen widgets and Shortcuts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who is Roll for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "People who gave up on expense trackers because typing everything in was a chore, people who want to know what is left today instead of at the end of the month, and people who like cats. Roll does not offer banking, loans, investing or financial advice."
+   }
+  }
+ ]
+}
+</script>
+<meta name="theme-color" content="#F8F0DF">
+<link rel="icon" href="/roll/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F8F0DF; --card: #FFFCF4; --card-alt: #F1E6D0; --sand: #E6D3AC;
+    --ink: #2B2119; --ink-soft: #4A3B2C; --muted: #6F604C;
+    --bow: #E14A2B; --leaf: #6E9B5B; --leaf-deep: #4E7A45; --gold: #E6A33A; --sky: #BFE3E0;
+    --radius: 22px; --pop: 4px 4px 0 var(--ink);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font: 500 17px/1.6 Nunito, system-ui, sans-serif;
+    background-image: radial-gradient(var(--sand) 1px, transparent 1px);
+    background-size: 22px 22px;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { font-family: "Baloo 2", Nunito, sans-serif; line-height: 1.05; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--bow); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Sticker primitives */
+  .sticker { background: var(--card); border: 2.5px solid var(--ink); border-radius: var(--radius); box-shadow: var(--pop); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer;
+    font: 800 17px/1 Nunito, sans-serif; padding: 16px 24px; border-radius: 99px;
+    border: 2.5px solid var(--ink); box-shadow: var(--pop); background: var(--card); color: var(--ink);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.red { background: var(--bow); color: #fff; }
+  .pill { display: inline-block; font: 800 12px/1 Nunito, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    padding: 8px 12px; border-radius: 99px; border: 2px solid var(--ink); background: var(--gold); }
+
+  /* Top bar */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 26px/1 "Baloo 2", sans-serif; }
+  .brand img { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--ink); }
+  .lang { display: flex; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; background: var(--card); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; padding: 36px 0 80px; }
+  .hero h1 { font-size: clamp(56px, 9vw, 112px); font-weight: 800; letter-spacing: -.02em; }
+  .hero h1 .bow { color: var(--bow); }
+  .hero .sub { font-size: clamp(18px, 2vw, 22px); color: var(--ink-soft); margin: 18px 0 30px; max-width: 30ch; }
+  .stores { display: grid; grid-template-columns: repeat(2, max-content); gap: 14px; }
+  .btn.store, .get .btn.store { color: #fff; padding: 12px 22px; gap: 11px; white-space: nowrap; text-align: left; }
+  .btn.store svg { flex: none; width: 26px; height: 26px; fill: currentColor; }
+  .btn.store small { display: block; font-size: 11.5px; line-height: 1; margin-bottom: 4px; }
+  .btn.play { background: #01875F; }
+  .btn.appstore { background: #0071E3; }
+  .how { margin-top: 16px; }
+  .get .stores { justify-content: center; }
+  .soon { font-weight: 700; color: var(--muted); font-size: 15px; margin-top: 18px; }
+  .cat { position: relative; transform: rotate(2.5deg); }
+  .cat img { border-radius: calc(var(--radius) - 3px); }
+  .bubble {
+    position: absolute; left: -26px; bottom: -28px; max-width: 290px; transform: rotate(-3deg);
+    background: var(--card); border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: var(--pop);
+    padding: 14px 16px; font: 800 16px/1.35 Nunito, sans-serif;
+  }
+  .bubble::before { content: ""; position: absolute; right: 34px; top: -14px; width: 22px; height: 22px; background: var(--card);
+    border-left: 2.5px solid var(--ink); border-top: 2.5px solid var(--ink); transform: rotate(45deg); }
+
+  /* Roast toy */
+  .roast { margin: 0 auto 90px; padding: 26px; display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; background: var(--card-alt); }
+  .roast h2 { font-size: 30px; margin-bottom: 4px; }
+  .roast p { color: var(--muted); }
+  .levels { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .levels button { all: unset; cursor: pointer; padding: 10px 16px; border-radius: 99px; border: 2px solid var(--ink); font: 800 14px/1 Nunito, sans-serif; background: var(--card); }
+  .levels button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .say { font: 800 clamp(20px, 2.6vw, 28px)/1.3 "Baloo 2", sans-serif; min-height: 2.6em; }
+  .say::before { content: "“"; color: var(--bow); }
+  .say::after { content: "”"; color: var(--bow); }
+
+  /* Ways to log */
+  .head { text-align: center; margin-bottom: 40px; }
+  .head h2 { font-size: clamp(38px, 5vw, 60px); font-weight: 800; }
+  .head p { color: var(--muted); margin-top: 8px; font-size: 18px; }
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-bottom: 100px; }
+  .way { padding: 18px 18px 22px; display: flex; flex-direction: column; }
+  .way:nth-child(2) { transform: translateY(28px); }
+  .way .shot { border: 2px solid var(--ink); border-radius: 16px; overflow: hidden; background: var(--paper); margin-bottom: 18px; }
+  .way h3 { font-size: 28px; margin-bottom: 6px; }
+  .way h3 small { display: block; font: 800 12px/1 Nunito, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--bow); margin-bottom: 6px; }
+  .way p { color: var(--ink-soft); font-size: 16px; }
+  .way .quote { margin-top: 12px; font-weight: 800; color: var(--leaf-deep); }
+
+  /* Yard */
+  .yard { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: center; margin-bottom: 100px; }
+  .yard .phone { max-width: 340px; justify-self: center; transform: rotate(-2deg); }
+  .yard h2 { font-size: clamp(38px, 5vw, 58px); margin-bottom: 14px; }
+  .yard ul { list-style: none; padding: 0; display: grid; gap: 12px; margin-top: 22px; }
+  .yard li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; }
+  .yard li b { display: block; font-family: "Baloo 2", sans-serif; font-size: 19px; }
+  .yard li span { color: var(--muted); font-size: 15.5px; }
+  .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); margin-top: 6px; }
+
+  /* More */
+  .more { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 100px; }
+  .more .sticker { padding: 18px; }
+  .more img { border: 2px solid var(--ink); border-radius: 14px; margin-bottom: 14px; }
+  .more h3 { font-size: 21px; margin-bottom: 4px; }
+  .more p { font-size: 15px; color: var(--muted); }
+
+  /* Get it */
+  .get { padding: 40px; text-align: center; background: var(--leaf); color: #fff; margin-bottom: 70px; position: relative; }
+  .get h2 { font-size: clamp(36px, 5vw, 56px); }
+  .get p { max-width: 52ch; margin: 12px auto 26px; font-size: 18px; color: #F4F8EF; }
+  .get .btn { color: var(--ink); }
+  .platforms { margin-top: 22px; font-weight: 800; font-size: 14px; letter-spacing: .04em; }
+
+  footer { border-top: 2.5px dashed var(--sand); padding: 30px 0 50px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 15px; color: var(--muted); }
+  footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  footer a { font-weight: 800; color: var(--ink); }
+
+  .lang a { text-decoration: none; padding: 8px 13px; font: 800 13px/1 Nunito, sans-serif; }
+  .lang a[aria-current] { background: var(--ink); color: var(--paper); }
+  .hint { display: block; text-align: center; padding: 10px 20px; background: var(--ink); color: var(--paper); font-weight: 800; font-size: 15px; }
+  .hint[hidden] { display: none; }
+
+  /* Facts and questions */
+  .facts { display: grid; grid-template-columns: .7fr 1.3fr; gap: 26px 50px; margin-bottom: 100px; align-items: start; }
+  .facts h2, .faq h2 { font-size: clamp(34px, 4.4vw, 52px); font-weight: 800; }
+  .facts dl { padding: 8px 22px; }
+  .facts dl div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 13px 0; border-bottom: 2px dashed var(--sand); }
+  .facts dl div:last-child { border-bottom: 0; }
+  .facts dt { font-weight: 800; }
+  .facts dd { margin: 0; color: var(--ink-soft); }
+  .faq { margin-bottom: 100px; }
+  .faq h2 { text-align: center; margin-bottom: 32px; }
+  .faq details { max-width: 820px; margin: 0 auto 14px; }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 16px 20px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary h3 { font-size: 20px; line-height: 1.25; }
+  .faq summary::after { content: "+"; font: 800 24px/1 "Baloo 2", sans-serif; color: var(--bow); }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { padding: 0 20px 18px; color: var(--ink-soft); }
+
+  @media (max-width: 860px) {
+    .hero, .yard, .roast, .facts { grid-template-columns: 1fr; }
+    .facts dl div { grid-template-columns: 96px 1fr; }
+    .hero { padding-top: 8px; gap: 60px; }
+    .cat { max-width: 520px; margin: 0 auto; }
+    .bubble { left: 10px; }
+    .ways { grid-template-columns: 1fr; max-width: 460px; margin-left: auto; margin-right: auto; }
+    .way:nth-child(2) { transform: none; }
+    .more { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .stores { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn.store, .get .btn.store { padding: 11px 8px; gap: 8px; justify-content: center; font-size: 16px; }
+    .btn.store svg { width: 22px; height: 22px; }
+    .btn.store small { font-size: 10.5px; }
+    .get { padding: 34px 16px; }
+  }
+  @media (max-width: 350px) { .stores { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="hint" id="hint" href="/roll/" lang="vi" hidden>Trang này có bản tiếng Việt →</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="/roll/icon.png" alt="" width="40" height="40">Roll</a>
+    <nav class="lang" aria-label="Language">
+      <a href="/roll/" lang="vi" hreflang="vi">VI</a>
+      <a href="/roll/en/" lang="en" hreflang="en" aria-current="page">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="pill">Out now</span>
+        <h1 style="margin-top:18px">
+          Money habits, with a <span class="bow">cat.</span>
+
+        </h1>
+        <p class="sub">
+          The expense tracker for people who hate writing things down. Snap it or say it, and Roll keeps you honest.
+
+        </p>
+        <div class="stores">
+          <a class="btn store play" href="https://play.google.com/store/apps/details?id=com.bao.roll" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small> Google Play</span>
+          </a>
+          <a class="btn store appstore" href="https://apps.apple.com/us/app/roll-cat-expense-tracker/id6844654095" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.8086 14.9194l6.1107-11.0368c.0837-.1513.1682-.302.2437-.4584.0685-.142.1267-.2854.1646-.4403.0803-.3259.0588-.6656-.066-.9767-.1238-.3095-.3417-.5678-.6201-.7355a1.4175 1.4175 0 0 0-.921-.1924c-.3207.043-.6135.1935-.8443.4288-.1094.1118-.1996.2361-.2832.369-.092.1463-.175.2979-.259.4492l-.3864.6979-.3865-.6979c-.0837-.1515-.1667-.303-.2587-.4492-.0837-.1329-.1739-.2572-.2835-.369-.2305-.2353-.5233-.3857-.844-.429a1.4181 1.4181 0 0 0-.921.1926c-.2784.1677-.4964.426-.6203.7355-.1246.311-.1461.6508-.066.9767.038.155.0962.2984.1648.4403.0753.1564.1598.307.2437.4584l1.248 2.2543-4.8625 8.7825H2.0295c-.1676 0-.3351-.0007-.5026.0092-.1522.009-.3004.0284-.448.0714-.3108.0906-.5822.2798-.7783.548-.195.2665-.3006.5929-.3006.9279 0 .3352.1057.6612.3006.9277.196.2683.4675.4575.7782.548.1477.043.296.0623.4481.0715.1675.01.335.009.5026.009h13.0974c.0171-.0357.059-.1294.1-.2697.415-1.4151-.6156-2.843-2.0347-2.843zM3.113 18.5418l-.7922 1.5008c-.0818.1553-.1644.31-.2384.4705-.067.1458-.124.293-.1611.452-.0785.3346-.0576.6834.0645 1.0029.1212.3175.3346.583.607.7549.2727.172.5891.2416.9013.1975.3139-.044.6005-.1986.8263-.4402.1072-.1148.1954-.2424.2772-.3787.0902-.1503.1714-.3059.2535-.4612L6 19.4636c-.0896-.149-.9473-1.4704-2.887-.9218m20.5861-3.0056a1.4707 1.4707 0 0 0-.779-.5407c-.1476-.0425-.2961-.0616-.4483-.0705-.1678-.0099-.3352-.0091-.503-.0091H18.648l-4.3891-7.817c-.6655.7005-.9632 1.485-1.0773 2.1976-.1655 1.0333.0367 2.0934.546 3.0004l5.2741 9.3933c.084.1494.167.299.2591.4435.0837.131.1739.2537.2836.364.231.2323.5238.3809.8449.4232.3192.0424.643-.0244.9217-.1899.2784-.1653.4968-.4204.621-.7257.1246-.3072.146-.6425.0658-.9641-.0381-.1529-.0962-.2945-.165-.4346-.0753-.1543-.1598-.303-.2438-.4524l-1.216-2.1662h1.596c.1677 0 .3351.0009.5029-.009.1522-.009.3007-.028.4483-.0705a1.4707 1.4707 0 0 0 .779-.5407A1.5386 1.5386 0 0 0 24 16.452a1.539 1.539 0 0 0-.3009-.9158Z"/></svg><span><small>Download on the</small> App Store</span>
+          </a>
+        </div>
+        <a class="btn how" href="#ways">How it works</a>
+      </div>
+      <figure class="cat sticker">
+        <img src="/roll/img/cat.jpg" width="957" height="770" alt="Roll: a black cat holding a banknote, with a red bow, in a garden of coins">
+        <figcaption class="bubble" aria-live="polite" id="hero-bubble">
+          Under budget. Who are you and what did you do with my human?
+
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="roast sticker" aria-labelledby="roast-h">
+      <div>
+        <h2 id="roast-h">Pick your roast</h2>
+        <p>Go over budget and Roll lets you know.</p>
+        <div class="levels" role="group" aria-label="Roast level">
+          <button type="button" data-roast="0" aria-pressed="true">Gentle</button>
+          <button type="button" data-roast="1" aria-pressed="false">Spicy</button>
+          <button type="button" data-roast="2" aria-pressed="false">Savage</button>
+        </div>
+      </div>
+      <p class="say" id="roast-say" aria-live="polite"></p>
+    </section>
+
+    <section id="ways">
+      <div class="head">
+        <h2>Three ways to log. All fast.</h2>
+        <p>Most budgeting apps fail at the boring part: writing things down. Roll starts there.</p>
+      </div>
+      <div class="ways">
+        <article class="way sticker">
+          <div class="shot"><img src="/roll/img/camera.jpg" width="548" height="1184" loading="lazy" alt="The camera-first log: a square viewfinder with category and jar pills"></div>
+          <h3><small>01</small>Snap it</h3>
+          <p>Shoot the thing you bought, not the receipt. Type the amount, done. Your spending becomes a photo diary.</p>
+        </article>
+        <article class="way sticker">
+          <div class="shot"><img src="/roll/img/bank.jpg" width="548" height="1184" loading="lazy" alt="Bank payment notifications turned into one-tap entries"></div>
+          <h3><small>02</small>Let the bank do it</h3>
+          <p>On Android, Roll Pro reads supported bank payment alerts right on your phone and turns each into a one-tap entry. On iPhone, use a Shortcut.</p>
+        </article>
+        <article class="way sticker">
+          <div class="shot"><img src="/roll/img/voice.jpg" width="548" height="1184" loading="lazy" alt="Voice logging in English and Vietnamese"></div>
+          <h3><small>03</small>Say it</h3>
+          <p>English or Vietnamese, shorthand included. From the phone, a widget or your Wear OS watch.</p>
+          <p class="quote">“Breakfast 40k.”</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="yard">
+      <div class="phone sticker"><img src="/roll/img/yard.jpg" width="548" height="1184" loading="lazy" alt="The yard: a pixel-art garden with today's spend and the daily allowance" style="border-radius:19px"></div>
+      <div>
+        <span class="pill" style="background:var(--sky)">The yard</span>
+        <h2 style="margin-top:14px">A garden that grows with your habits.</h2>
+        <p style="color:var(--ink-soft)">Your home screen is a pixel-art garden: today's spend, what's left of your allowance, and Roll's verdict on your day.</p>
+        <ul>
+          <li class="sticker"><i class="dot" style="background:var(--gold)"></i><div><b>Daily allowance</b><span>Know what you can still spend today at a glance.</span></div></li>
+          <li class="sticker"><i class="dot" style="background:var(--leaf)"></i><div><b>Treats and streaks</b><span>Stay under budget to earn treats and unlock new cats.</span></div></li>
+          <li class="sticker"><i class="dot" style="background:var(--bow)"></i><div><b>Never spammy</b><span>Two nudges a day at most, and payment reminders before they're due.</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="head">
+        <h2>Everything real money needs.</h2>
+      </div>
+      <div class="more">
+        <article class="sticker"><img src="/roll/img/money.jpg" width="548" height="1184" loading="lazy" alt="Jars, cards and loans"><h3>Jars & people</h3><p>Jars in any currency, credit cards, loans, and who owes whom.</p></article>
+        <article class="sticker"><img src="/roll/img/stats.jpg" width="548" height="1184" loading="lazy" alt="Day, week, month and year stats"><h3>See where it went</h3><p>“Food leads at 31%. Not a crisis. A pattern.”</p></article>
+        <article class="sticker"><img src="/roll/img/wear.jpg" width="450" height="450" loading="lazy" alt="The Wear OS companion"><h3>On your wrist</h3><p>Dictate an amount on your Wear OS watch; the phone saves it. Part of Roll Pro on Android.</p></article>
+        <article class="sticker" style="background:var(--card-alt)"><h3 style="margin-top:4px">Offline first</h3><p style="margin-bottom:14px">The phone is the source of truth and works without an account. Roll Pro adds backup and sync across phones.</p><h3>Private</h3><p>Bank alerts are read on-device. Row-level security on every synced table.</p></article>
+      </div>
+    </section>
+
+    <section class="facts">
+      <h2>Roll in a minute</h2>
+      <dl class="sticker">
+        <div><dt>What it is</dt><dd>A personal expense tracker with a cat</dd></div>
+        <div><dt>Platforms</dt><dd>Android, Wear OS and iPhone (iOS 17 or later)</dd></div>
+        <div><dt>Price</dt><dd>Free, no ads. Roll Pro is US$1.49 a month or US$9.99 a year in the US, after a 14-day free trial</dd></div>
+        <div><dt>Languages</dt><dd>English, Vietnamese</dd></div>
+        <div><dt>Account</dt><dd>Not needed, except for Roll Pro</dd></div>
+      </dl>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>Questions, answered</h2>
+      <details class="sticker" open><summary><h3>What is Roll?</h3></summary><p>Roll (“Roll: Cat Expense Tracker” on the stores) is a personal expense tracker for Android and iPhone, made in Vietnam by Bảo Trương. You log spending by photo, voice or keypad, set a daily allowance, and a black cat named Roll comments on how you spend.</p></details>
+      <details class="sticker"><summary><h3>Is Roll free?</h3></summary><p>Yes. The free version has no ads, needs no account, and includes unlimited voice and keypad logging plus 10 photo logs a day. New users get 14 days of Roll Pro free, no card needed. After that, Roll Pro is US$1.49 a month or US$9.99 a year in the United States; prices vary by country.</p></details>
+      <details class="sticker"><summary><h3>Can I log expenses by voice?</h3></summary><p>Yes. Say “forty thousand, lunch” and Roll hears the amount and picks the category. It understands English and Vietnamese, and you review the entry before it is saved.</p></details>
+      <details class="sticker"><summary><h3>Can Roll log bank notifications automatically?</h3></summary><p>On Android, Roll Pro reads payment notifications on your phone and drafts an entry for you to confirm. It is built around Vietnamese banks and wallets, including Techcombank, MB Bank, BIDV, VietinBank, ACB, VPBank, TPBank, MoMo and ZaloPay. iPhone apps cannot read other apps’ notifications, so there you set up a Shortcut that passes the alert to Roll. Roll never signs in to your bank and never moves money.</p></details>
+      <details class="sticker"><summary><h3>How does the daily allowance work?</h3></summary><p>You pick an amount for each day. Only spending counts against it; income and moves between your own jars do not. Finish the day within it and your streak grows and the cat earns treats. Go over, and Roll scolds you, as gently or as savagely as you chose.</p></details>
+      <details class="sticker"><summary><h3>Do I need an account or an internet connection?</h3></summary><p>No. Your ledger lives on your phone and you can log offline. You only need an account to buy Roll Pro, which backs up your ledger and syncs it across phones.</p></details>
+      <details class="sticker"><summary><h3>Where is my spending data stored?</h3></summary><p>On your phone. It is uploaded only if you sign in and have Roll Pro, and only your account can see it. Receipt photos are backed up on Android and stay on the phone on iPhone. Roll has no ads and no tracking tools, and you can delete your account and everything stored with it from inside the app.</p></details>
+      <details class="sticker"><summary><h3>How do the Android and iPhone versions differ?</h3></summary><p>Both have photo, voice and keypad logging, widgets, the daily allowance, jars and the cat yard. Android adds bank notification logging, a Quick Settings tile and a Wear OS companion. iPhone adds Lock Screen widgets and Shortcuts.</p></details>
+      <details class="sticker"><summary><h3>Who is Roll for?</h3></summary><p>People who gave up on expense trackers because typing everything in was a chore, people who want to know what is left today instead of at the end of the month, and people who like cats. Roll does not offer banking, loans, investing or financial advice.</p></details>
+    </section>
+
+    <section class="get sticker">
+      <h2>Get Roll today.</h2>
+      <p>Free on Android and iPhone. No ads, no account needed.</p>
+      <div class="stores">
+        <a class="btn store play" href="https://play.google.com/store/apps/details?id=com.bao.roll" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small> Google Play</span>
+        </a>
+        <a class="btn store appstore" href="https://apps.apple.com/us/app/roll-cat-expense-tracker/id6844654095" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.8086 14.9194l6.1107-11.0368c.0837-.1513.1682-.302.2437-.4584.0685-.142.1267-.2854.1646-.4403.0803-.3259.0588-.6656-.066-.9767-.1238-.3095-.3417-.5678-.6201-.7355a1.4175 1.4175 0 0 0-.921-.1924c-.3207.043-.6135.1935-.8443.4288-.1094.1118-.1996.2361-.2832.369-.092.1463-.175.2979-.259.4492l-.3864.6979-.3865-.6979c-.0837-.1515-.1667-.303-.2587-.4492-.0837-.1329-.1739-.2572-.2835-.369-.2305-.2353-.5233-.3857-.844-.429a1.4181 1.4181 0 0 0-.921.1926c-.2784.1677-.4964.426-.6203.7355-.1246.311-.1461.6508-.066.9767.038.155.0962.2984.1648.4403.0753.1564.1598.307.2437.4584l1.248 2.2543-4.8625 8.7825H2.0295c-.1676 0-.3351-.0007-.5026.0092-.1522.009-.3004.0284-.448.0714-.3108.0906-.5822.2798-.7783.548-.195.2665-.3006.5929-.3006.9279 0 .3352.1057.6612.3006.9277.196.2683.4675.4575.7782.548.1477.043.296.0623.4481.0715.1675.01.335.009.5026.009h13.0974c.0171-.0357.059-.1294.1-.2697.415-1.4151-.6156-2.843-2.0347-2.843zM3.113 18.5418l-.7922 1.5008c-.0818.1553-.1644.31-.2384.4705-.067.1458-.124.293-.1611.452-.0785.3346-.0576.6834.0645 1.0029.1212.3175.3346.583.607.7549.2727.172.5891.2416.9013.1975.3139-.044.6005-.1986.8263-.4402.1072-.1148.1954-.2424.2772-.3787.0902-.1503.1714-.3059.2535-.4612L6 19.4636c-.0896-.149-.9473-1.4704-2.887-.9218m20.5861-3.0056a1.4707 1.4707 0 0 0-.779-.5407c-.1476-.0425-.2961-.0616-.4483-.0705-.1678-.0099-.3352-.0091-.503-.0091H18.648l-4.3891-7.817c-.6655.7005-.9632 1.485-1.0773 2.1976-.1655 1.0333.0367 2.0934.546 3.0004l5.2741 9.3933c.084.1494.167.299.2591.4435.0837.131.1739.2537.2836.364.231.2323.5238.3809.8449.4232.3192.0424.643-.0244.9217-.1899.2784-.1653.4968-.4204.621-.7257.1246-.3072.146-.6425.0658-.9641-.0381-.1529-.0962-.2945-.165-.4346-.0753-.1543-.1598-.303-.2438-.4524l-1.216-2.1662h1.596c.1677 0 .3351.0009.5029-.009.1522-.009.3007-.028.4483-.0705a1.4707 1.4707 0 0 0 .779-.5407A1.5386 1.5386 0 0 0 24 16.452a1.539 1.539 0 0 0-.3009-.9158Z"/></svg><span><small>Download on the</small> App Store</span>
+        </a>
+      </div>
+      <p class="platforms">Android · Wear OS · iPhone &nbsp;·&nbsp; English · Tiếng Việt</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>A project by <a href="/">Bảo Trương</a></span>
+    <nav>
+      <a href="https://baotrq.github.io/roll-app/privacy/">Privacy policy</a>
+      <a href="/roll/delete-account/">Delete your account</a>
+      <a href="https://github.com/baotrq/roll-showcase" target="_blank" rel="noreferrer">How it's built</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+  var roasts = ["You went a little over. Tomorrow's a new day.", "Over budget again? Bold strategy.", "I've seen cats manage money better. I am one."];
+  var level = 0;
+  function sayRoast() {
+    document.getElementById("roast-say").textContent = roasts[level];
+  }
+  document.querySelectorAll("[data-roast]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      level = +b.dataset.roast;
+      document.querySelectorAll("[data-roast]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      sayRoast();
+    });
+  });
+  sayRoast();
+
+  // Offer the other language when the browser prefers it. No redirect: crawlers and shared links keep their page.
+  if (/^vi/i.test(navigator.language || "") !== (document.documentElement.lang === "vi")) document.getElementById("hint").hidden = false;
+</script>
+</body>
+</html>

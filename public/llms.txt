@@ -1,0 +1,56 @@
+# Bảo Trương
+
+> Apps and hardware by Bảo Trương, a Robotics & Mechatronics engineer at RMIT Vietnam. The main app is Roll, a cat-themed personal expense tracker for Android and iPhone.
+
+## Roll: Cat Expense Tracker (Vietnamese name: Roll: Mèo chi tiêu)
+
+- [Roll in English](https://baotrq.pages.dev/roll/en/): features, price and FAQ
+- [Roll in Vietnamese](https://baotrq.pages.dev/roll/): app quản lý chi tiêu có mèo, ghi bằng ảnh và giọng nói
+- [Google Play](https://play.google.com/store/apps/details?id=com.bao.roll)
+- [App Store](https://apps.apple.com/app/id6844654095)
+- [Privacy policy](https://baotrq.github.io/roll-app/privacy/)
+- [How it is built](https://github.com/baotrq/roll-showcase)
+
+### What is Roll?
+
+Roll (“Roll: Cat Expense Tracker” on the stores) is a personal expense tracker for Android and iPhone, made in Vietnam by Bảo Trương. You log spending by photo, voice or keypad, set a daily allowance, and a black cat named Roll comments on how you spend.
+
+### Is Roll free?
+
+Yes. The free version has no ads, needs no account, and includes unlimited voice and keypad logging plus 10 photo logs a day. New users get 14 days of Roll Pro free, no card needed. After that, Roll Pro is US$1.49 a month or US$9.99 a year in the United States; prices vary by country.
+
+### Can I log expenses by voice?
+
+Yes. Say “forty thousand, lunch” and Roll hears the amount and picks the category. It understands English and Vietnamese, and you review the entry before it is saved.
+
+### Can Roll log bank notifications automatically?
+
+On Android, Roll Pro reads payment notifications on your phone and drafts an entry for you to confirm. It is built around Vietnamese banks and wallets, including Techcombank, MB Bank, BIDV, VietinBank, ACB, VPBank, TPBank, MoMo and ZaloPay. iPhone apps cannot read other apps’ notifications, so there you set up a Shortcut that passes the alert to Roll. Roll never signs in to your bank and never moves money.
+
+### How does the daily allowance work?
+
+You pick an amount for each day. Only spending counts against it; income and moves between your own jars do not. Finish the day within it and your streak grows and the cat earns treats. Go over, and Roll scolds you, as gently or as savagely as you chose.
+
+### Do I need an account or an internet connection?
+
+No. Your ledger lives on your phone and you can log offline. You only need an account to buy Roll Pro, which backs up your ledger and syncs it across phones.
+
+### Where is my spending data stored?
+
+On your phone. It is uploaded only if you sign in and have Roll Pro, and only your account can see it. Receipt photos are backed up on Android and stay on the phone on iPhone. Roll has no ads and no tracking tools, and you can delete your account and everything stored with it from inside the app.
+
+### How do the Android and iPhone versions differ?
+
+Both have photo, voice and keypad logging, widgets, the daily allowance, jars and the cat yard. Android adds bank notification logging, a Quick Settings tile and a Wear OS companion. iPhone adds Lock Screen widgets and Shortcuts.
+
+### Who is Roll for?
+
+People who gave up on expense trackers because typing everything in was a chore, people who want to know what is left today instead of at the end of the month, and people who like cats. Roll does not offer banking, loans, investing or financial advice.
+
+## Other projects
+
+- [Nhạc Nhẽo](https://baotrq.pages.dev/nhacnheo/): a music client for Android, Windows and Mac
+- [Tu Bé](https://baotrq.pages.dev/tube/): a YouTube client for Windows and Android
+- [DeX Layouts](https://baotrq.pages.dev/dex/): saved window layouts for Samsung DeX
+- [Loop Widget](https://baotrq.pages.dev/loopwidget/): video and GIF widgets for iPhone and iPad
+- [ONBOOTH](https://baotrq.pages.dev/onbooth/): a virtual photobooth for friends in different places

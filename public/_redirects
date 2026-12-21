@@ -12,3 +12,6 @@
 /projects/loop-widget   /loopwidget/   301
 /loop-widget            /loopwidget/   301
 /projects/onbooth        /onbooth/     301
+# One privacy policy for Roll: the copy both stores link to.
+/roll/privacy           https://baotrq.github.io/roll-app/privacy/   301
+/roll/privacy/          https://baotrq.github.io/roll-app/privacy/   301

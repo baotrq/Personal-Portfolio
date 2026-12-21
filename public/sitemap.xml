@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://baotrq.pages.dev/</loc>
+  </url>
+  <url>
+    <loc>https://baotrq.pages.dev/roll/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://baotrq.pages.dev/roll/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baotrq.pages.dev/roll/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baotrq.pages.dev/roll/en/"/>
+  </url>
+  <url>
+    <loc>https://baotrq.pages.dev/roll/en/</loc>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://baotrq.pages.dev/roll/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baotrq.pages.dev/roll/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baotrq.pages.dev/roll/en/"/>
+  </url>
+  <url>
+    <loc>https://baotrq.pages.dev/nhacnheo/</loc>
+  </url>
+  <url>
+    <loc>https://baotrq.pages.dev/tube/</loc>
+  </url>
+  <url>
+    <loc>https://baotrq.pages.dev/dex/</loc>
+  </url>
+  <url>
+    <loc>https://baotrq.pages.dev/loopwidget/</loc>
+  </url>
+  <url>
+    <loc>https://baotrq.pages.dev/onbooth/</loc>
+  </url>
+</urlset>
