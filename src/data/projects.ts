@@ -47,6 +47,41 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "roll",
+    site: "/roll/",
+    downloadable: true,
+    kind: "Mobile",
+    title: "Roll",
+    tagline: "Money habits, with a cat.",
+    description:
+      "A cat-themed expense tracker where logging takes seconds: snap a photo, say it out loud, or let a bank notification fill it in. Offline-first with sync between devices, a Wear OS companion and a native iOS + watchOS port. Live on Google Play and the App Store.",
+    highlights: [
+      "Reads supported bank payment notifications on-device and turns each one into a one-tap entry.",
+      "Voice logging in English and Vietnamese (“Breakfast 40k”), with a Gemini classifier behind a rate-limited Supabase Edge Function.",
+      "Offline-first sync: negative local ids are remapped on first push, and deletes travel as trigger-written tombstones.",
+      "Row-level security on every table; session tokens sealed with AES-GCM under an Android Keystore key.",
+      "Six weeks from an empty scaffold to store-ready on Android, Wear OS, iOS and watchOS; now live on Google Play and the App Store.",
+    ],
+    stats: [
+      { value: "6 wks", label: "to store-ready" },
+      { value: "162", label: "commits" },
+      { value: "22", label: "pull requests" },
+      { value: "5", label: "platforms" },
+    ],
+    tags: ["Kotlin", "Jetpack Compose", "SwiftUI", "Supabase", "Gemini"],
+    year: "Sep – Oct 2026",
+    role: "Solo · design & engineering",
+    status: "Live · Google Play, App Store",
+    cover: { kind: "image", src: asset("roll-cover.jpg"), alt: "Roll: a black cat holding a banknote in a garden of coins" },
+    media: [
+      { kind: "image", src: asset("roll-gallery.jpg"), alt: "Five store screenshots of Roll" },
+    ],
+    gradient: "linear-gradient(135deg, #1E1410 0%, #4A2A1A 55%, #E14A2B 100%)",
+    monogram: "R",
+    links: { code: "https://github.com/baotrq/roll-showcase", codeLabel: "Showcase" },
+    featured: true,
+  },
+  {
     slug: "tu-be",
     site: "/tube/",
     downloadable: true,
@@ -153,40 +188,6 @@ export const projects: Project[] = [
     monogram: "OB",
     site: "/onbooth/",
     links: { live: "https://www.onboothvn.com", code: "https://github.com/baotrq/onbooth-showcase", codeLabel: "Showcase" },
-    featured: true,
-  },
-  {
-    slug: "roll",
-    site: "/roll/",
-    kind: "Mobile",
-    title: "Roll",
-    tagline: "Money habits, with a cat.",
-    description:
-      "A cat-themed expense tracker where logging takes seconds: snap a photo, say it out loud, or let a bank notification fill it in. Offline-first with sync between devices, a Wear OS companion and a native iOS + watchOS port.",
-    highlights: [
-      "Reads supported bank payment notifications on-device and turns each one into a one-tap entry.",
-      "Voice logging in English and Vietnamese (“Breakfast 40k”), with a Gemini classifier behind a rate-limited Supabase Edge Function.",
-      "Offline-first sync: negative local ids are remapped on first push, and deletes travel as trigger-written tombstones.",
-      "Row-level security on every table; session tokens sealed with AES-GCM under an Android Keystore key.",
-      "Six weeks from an empty scaffold to store-ready on Android, Wear OS, iOS, watchOS and web.",
-    ],
-    stats: [
-      { value: "6 wks", label: "to store-ready" },
-      { value: "162", label: "commits" },
-      { value: "22", label: "pull requests" },
-      { value: "5", label: "platforms" },
-    ],
-    tags: ["Kotlin", "Jetpack Compose", "SwiftUI", "Supabase", "Gemini"],
-    year: "Sep – Oct 2026",
-    role: "Solo · design & engineering",
-    status: "Pre-release",
-    cover: { kind: "image", src: asset("roll-cover.jpg"), alt: "Roll: a black cat holding a banknote in a garden of coins" },
-    media: [
-      { kind: "image", src: asset("roll-gallery.jpg"), alt: "Five store screenshots of Roll" },
-    ],
-    gradient: "linear-gradient(135deg, #1E1410 0%, #4A2A1A 55%, #E14A2B 100%)",
-    monogram: "R",
-    links: { live: "https://roll-finance.vercel.app", code: "https://github.com/baotrq/roll-showcase", codeLabel: "Showcase" },
     featured: true,
   },
   {
