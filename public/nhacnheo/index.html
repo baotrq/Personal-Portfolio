@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nhạc Nhẽo</title>
-<meta name="description" content="A music client that feels handmade. Android, Windows and Mac. Trình nghe nhạc như được làm bằng tay, cho Android, Windows và Mac.">
+<meta name="description" content="A music client that feels handmade. Android, iPhone, Windows and Mac. Trình nghe nhạc như được làm bằng tay, cho Android, iPhone, Windows và Mac.">
 <meta property="og:title" content="Nhạc Nhẽo">
-<meta property="og:description" content="A music client that feels handmade. Android, Windows and Mac.">
+<meta property="og:description" content="A music client that feels handmade. Android, iPhone, Windows and Mac.">
 <meta property="og:url" content="__SITE__/nhacnheo/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="__SITE__/nhacnheo/img/banner.jpg">
@@ -274,6 +274,11 @@
       <span class="name">Mac · Intel<span class="here"><span data-l="vi">máy này?</span><span data-l="en">this device?</span></span></span>
       <span class="os">Intel · macOS 15+</span><span class="len" data-size="mac-intel"></span><span class="arrow" aria-hidden="true">↓</span>
     </a></li>
+    <li><a class="track" href="/go/nhacnheo/ios" data-platform="ios">
+      <span class="no">05</span>
+      <span class="name">iPhone · iPad<span class="here"><span data-l="vi">máy này</span><span data-l="en">this device</span></span></span>
+      <span class="os">.ipa · iOS 16+</span><span class="len" data-size="ios"></span><span class="arrow" aria-hidden="true">↓</span>
+    </a></li>
   </ol>
   <p class="under">
     <span data-l="vi">Android không cài được? Thử <a href="/go/nhacnheo/android-universal">bản universal</a>, chạy trên mọi máy nhưng nặng hơn.</span>
@@ -283,9 +288,13 @@
     <span data-l="vi">Điện thoại vivo muốn dùng Origin Island? Tải <a href="/go/nhacnheo/android-vivo">bản cho vivo</a>. Bản này cài dưới tên <code>com.spotify.music</code> nên không cài chung được với Spotify thật, và dữ liệu tách riêng với bản thường.</span>
     <span data-l="en">vivo phone with Origin Island? Get the <a href="/go/nhacnheo/android-vivo">vivo build</a>. It installs as <code>com.spotify.music</code>, so it can't sit next to the real Spotify, and it keeps its data apart from the regular app.</span>
   </p>
+  <p class="under">
+    <span data-l="vi">iPhone, iPad: tệp .ipa chưa được ký, nên bạn phải tự ký bằng Apple ID của mình, ví dụ với <a href="https://sideloadly.io">Sideloadly</a> hoặc <a href="https://altstore.io">AltStore</a>. Không cài thẳng từ trang này được.</span>
+    <span data-l="en">iPhone and iPad: the .ipa is unsigned, so you sign it with your own Apple ID, for example with <a href="https://sideloadly.io">Sideloadly</a> or <a href="https://altstore.io">AltStore</a>. It can't be installed straight from this page.</span>
+  </p>
   <p class="notice" id="unsupported">
-    <span data-l="vi">Chưa có bản cho iPhone, iPad hoặc Linux. Mở trang này trên máy Android, Windows hoặc Mac nhé.</span>
-    <span data-l="en">There is no iPhone, iPad or Linux version. Open this page on an Android phone, a Windows PC or a Mac.</span>
+    <span data-l="vi">Chưa có bản cho Linux. Mở trang này trên máy Android, iPhone, Windows hoặc Mac nhé.</span>
+    <span data-l="en">There is no Linux version. Open this page on an Android phone, an iPhone, a Windows PC or a Mac.</span>
   </p>
 </section>
 
@@ -421,10 +430,11 @@
   // Point at this device's download. iPadOS claims to be a Mac, so it is told apart by its touch screen.
   var ua = navigator.userAgent;
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var device = /Android/.test(ua) ? "android" : ios ? null : /Windows/.test(ua) ? "windows" : /Macintosh/.test(ua) ? "mac" : null;
+  var device = /Android/.test(ua) ? "android" : ios ? "ios" : /Windows/.test(ua) ? "windows" : /Macintosh/.test(ua) ? "mac" : null;
   if (device) {
     document.querySelectorAll('.track[data-platform="' + device + '"]').forEach(function (track) { track.classList.add("is-here"); });
-    document.querySelector('details[data-platform="' + device + '"]').open = true;
+    var notes = document.querySelector('details[data-platform="' + device + '"]');
+    if (notes) notes.open = true;
   } else {
     document.getElementById("unsupported").style.display = "block";
   }

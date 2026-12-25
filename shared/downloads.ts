@@ -33,6 +33,7 @@ export const apps: Record<string, App> = {
       windows: { url: "https://nhacnheo.pages.dev/download/windows" },
       "mac-arm": { url: "https://nhacnheo.pages.dev/download/mac-arm" },
       "mac-intel": { url: "https://nhacnheo.pages.dev/download/mac-intel" },
+      ios: { url: "https://nhacnheo.pages.dev/download/ios" },
     },
   },
   tube: {
